@@ -266,13 +266,7 @@ LIMIT 25
 
 Selected observed results:
 
-| Platform | Criterion | Recorded Score |
-| --- | --- | ---: |
-| Baidu AI Cloud | IP | -1 |
-| Baidu AI Cloud | acc_del | -1 |
-| Baidu AI Cloud | arb | 1 |
-| Baidu AI Cloud | class | 1 |
-| Baidu AI Cloud | cnt_retr | 1 |
+![Platform Evaluation Scores](figures/neo4j_retrive_scores.png)
 
 **Verification:** Platform-specific evaluation scores can be retrieved through structured relationships without searching the original document text.
 
@@ -365,17 +359,7 @@ LIMIT 10
 
 Selected observed results:
 
-| Platform | Reviewer Comment | Matched PDF Page |
-| --- | --- | ---: |
-| ABEMA | ltd -1 | Not established |
-| Albicla | ltd -1 | 4 |
-| Albicla | ltd -1; cnt_retr -1 | 5 |
-| Adobe | ltd -1 | 11 |
-| Amazon | ltd 0 | 6 |
-
-![Annotation-to-Page Provenance](figures/neo4j_annotation_provenance.png)
-
-*The visualization illustrates annotation-to-page relationships rather than the exact tabular output above.*
+![Criterion Score and Source-Defined Meaning](figures/neo4j_rcriteria_evidence.png)
 
 **Verification:** The graph supports relationship-based evidence retrieval while preserving the distinction between reviewer observations and verified page locations. Missing page matches remain unavailable rather than being fabricated.
 
