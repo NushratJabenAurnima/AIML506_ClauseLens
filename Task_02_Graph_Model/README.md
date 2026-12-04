@@ -177,14 +177,6 @@ The prepared evidence was transformed into node and relationship records before 
 | Full-text indexes | 2 | Support text search over PDF pages and reviewer annotation text. |
 | Platform name index | 1 | Support platform name lookup. |
 
-### Batched Ingestion
-
-`UNWIND` processes multiple input records within a query, while `MERGE` matches an existing graph entity or creates it when absent.
-
-The node import matches records using their unique IDs. Relationship import matches existing source and target nodes using their labels and IDs, then merges relationships using deterministic edge identifiers.
-
-This supports repeatable graph ingestion without unnecessarily duplicating graph entities or resetting the database.
-
 ## 6. Graph Construction Results
 
 The completed ClauseLens graph contains **7,972 nodes and 22,663 directed relationships**, verified against Neo4j Aura during the recorded notebook execution.
@@ -201,8 +193,6 @@ The completed ClauseLens graph contains **7,972 nodes and 22,663 directed relati
 | `CLCriterion` | 24 |
 | `CLScoreMeaning` | 72 |
 | **Total** | **7,972** |
-
-![Neo4j Node Counts](figures/neo4j_node_counts.png)
 
 ### Relationship Counts
 
