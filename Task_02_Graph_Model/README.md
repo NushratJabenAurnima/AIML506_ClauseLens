@@ -397,25 +397,6 @@ Selected observed results:
 
 **Verification:** The graph supports relationship-based evidence retrieval while preserving the distinction between reviewer observations and verified page locations. Missing page matches remain unavailable rather than being fabricated.
 
-## 9. Task Outputs & Transition to GraphRAG
-
-| Resource | Contents |
-| --- | --- |
-| Executed Task 2 notebook | Complete source validation, graph construction, ingestion, and testing workflow |
-| `figures/` | Original graph schema and Neo4j query visualizations |
-| `results/` | Schema definitions, source audits, graph statistics, build timings, and query outputs |
-| `Task2_Results.zip` | Complete exported graph artifacts and validation records |
-
-Task 3 uses the existing Neo4j Aura graph together with the canonical Task 1 evidence to implement GraphRAG.
-
-The constructed graph provides:
-
-- Platform-specific evidence retrieval.
-- Criterion-specific score interpretation.
-- Relationship-based and multi-hop evidence retrieval.
-- Exact aggregation over recorded evaluation scores.
-- Source-traceable annotations and original PDF text.
-
 ---
 
 **Outcome:** Task 2 successfully constructed and verified a source-grounded property graph containing 7,972 nodes and 22,663 relationships. The graph establishes the structured retrieval foundation for Task 3 without claiming independently verified legal interpretations or comparative RAG performance.
