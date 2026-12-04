@@ -1,80 +1,177 @@
-# Task 1 — Data Understanding and Exploratory Data Analysis
+# Task 1 — Data Understanding & Exploratory Data Analysis
 
-**ClauseLens | AIML506 — GraphRAG vs Vector RAG**
+## 1. Objective
 
-## Objective
+Explore the dataset, identify data quality issues, and prepare structured and textual evidence for GraphRAG and Vector RAG.
 
-Establish a reliable, source-grounded data foundation for answering questions about historical online-platform Terms of Service (ToS). This task examines the structured evaluations, original legal documents and reviewer annotations to identify data quality issues and assess their suitability for graph-based and vector-based retrieval.
+The analysis focuses on three complementary sources:
 
-## Dataset
+- **Structured evaluations:** Platform metadata, evaluation scores, and supporting quotations.
+- **Original ToS documents:** Legal text extracted from Terms of Service PDFs.
+- **Reviewer annotations:** Reviewer comments and the original text passages associated with those comments.
 
-[Annotated Terms of Service of 100 Online Platforms](https://doi.org/10.17632/dtbj87j937.3) — Mendeley Data, version 3, CC BY 4.0. The source records historical documents collected on 22 February 2022 (as described by the dataset authors).
+## 2. Dataset Exploration
 
-| Source | Contents |
-| --- | --- |
-| Results CSV | Platform metadata, recorded evaluations and extracted quotations |
-| Variable definitions workbook | Criterion definitions and score-specific meanings |
-| Clear ToS PDFs | Original legal text with page-level provenance |
-| Annotated ToS DOCX files | Comments and anchored passages from two reviewers |
-
-## Workflow
-
-1. Discover and inventory the original dataset files.
-2. Load the platform records and extract the criterion-specific score dictionary.
-3. Map platform names to PDF and reviewer filenames; flag uncertain aliases.
-4. Analyse sector and language distributions, missing values and criterion coverage.
-5. Extract PDF text by page, reviewer comments and their anchored passages, and CSV quotations with traceable evidence IDs.
-6. Assess candidate relationships, prepare preliminary multi-hop questions and export canonical source tables for Task 2.
-
-## Key findings
-
-| Measure | Observed result |
+| Metric | Result |
 | --- | ---: |
-| Platforms / sectors | 100 / 16 |
-| Languages | 87 English, 13 Polish |
-| Original source files | 303 |
+| Online platforms | 100 |
+| Industry sectors | 16 |
+| Platforms with English documents | 87 |
+| Platforms with Polish documents | 13 |
 | Original CSV columns | 47 |
-| Original PDFs / extracted pages | 101 / 1,602 |
-| PDF-extracted words | 764,713 |
-| Reviewer DOCX files | 199 (99 + 100) |
-| Extracted reviewer comments | 5,887 |
-| Comments with complete, nonempty anchors | 5,886 |
-| Nonempty CSV quotations | 200 |
-| Evaluative criteria | 24 |
-| Recorded / missing score values | 2,145 / 255 (of 2,400) |
-| Automated validation checks | 12/12 passed |
+| Total source files | 303 |
 
-### Core discoveries and design implications
+### Source File Distribution
 
-| Discovery | Implication for the next stages |
+| File Type | Count | Contents |
+| --- | ---: | --- |
+| PDF | 101 | Original Terms of Service documents |
+| DOCX | 199 | Annotated documents from two reviewers |
+| CSV | 1 | Platform metadata, evaluation scores, and quotations |
+| Excel | 2 | Supporting structured data and evaluation definitions |
+
+### Platform Distribution by Sector
+
+![Platform Distribution by Sector](figures/01_sector_counts.png)
+
+### Data Quality Findings
+
+| Identified Issue | Explanation |
 | --- | --- |
-| Structured evaluations and original text provide complementary evidence. | Preserve both score records and textual evidence rather than relying on either alone. |
-| Scores of −1, 0 and 1 have criterion-dependent meanings. | Store the original codebook; never interpret scores as universal sentiment or convert missing values to zero. |
-| Six criteria have incomplete coverage; `interpret` (12%) and `recom` (28%) have the lowest coverage. | Represent missing information explicitly to support evidence-aware answers and abstention. |
-| One PDF (`PayU.pdf`) is unassigned, and one platform (BLIK) lacks its first reviewer file. Seven platform rows contain candidate filename aliases. | Validate source mappings before graph construction; do not assume file counts equal platform counts. |
-| All 100 platforms have reviewer annotations and at least two distinct anchored criterion-tag candidates; 99 have both reviewer files. | Investigate multi-hop retrieval through platform, annotation and criterion links, subject to provenance validation. |
-| PDF text and reviewer anchors may not match exactly. | Preserve independent source identifiers and avoid unsupported page citations. |
+| 101 PDFs for 100 platforms | The additional `PayU.pdf` remained unassigned to a platform record. |
+| 199 reviewer documents instead of 200 | BLIK was missing its first reviewer document. The remaining 99 platforms had documents from both reviewers. |
+| Inconsistent filenames | Seven platform records had candidate source mappings requiring alias review. |
+| Missing effective dates | 20 platform records lacked effective dates. |
 
-## Outputs
+These findings highlight the importance of establishing reliable platform-to-document mappings and preserving missing information during data preparation.
 
-The executed Task 1 notebook and `Task1_Results.zip` capture the analysis. Key exports inside the results archive include:
+## 3. Structured Evaluation Analysis
 
-| Export | Purpose |
+The dataset contains 24 evaluation criteria for 100 online platforms, resulting in 2,400 possible platform–criterion score combinations.
+
+| Metric | Result |
+| --- | ---: |
+| Possible evaluation scores | 2,400 |
+| Recorded scores | 2,145 |
+| Missing scores | 255 |
+| Recorded score coverage | 89.38% |
+| Missing score rate | 10.63% |
+| Criteria with complete coverage | 18 of 24 |
+| Criteria with incomplete coverage | 6 of 24 |
+
+Score coverage represents the percentage of available evaluation scores, not model accuracy or evaluation correctness.
+
+### Criterion Coverage
+
+![Evaluation Criterion Coverage](figures/04_criterion_coverage.png)
+
+The six criteria with incomplete score coverage are:
+
+| Criterion Code | Platforms with Recorded Scores | Coverage |
+| --- | ---: | ---: |
+| `interpret` | 12 of 100 | 12% |
+| `recom` | 28 of 100 | 28% |
+| `price_chg` | 75 of 100 | 75% |
+| `IP` | 76 of 100 | 76% |
+| `cnt_del` | 76 of 100 | 76% |
+| `cnt_retr` | 78 of 100 | 78% |
+
+### Key Discoveries
+
+- Evaluation scores are represented by −1, 0, and 1, with different meanings depending on the evaluation criterion.
+- A missing score indicates an unavailable evaluation and must not be interpreted as a recorded score of zero.
+- Incomplete criterion coverage limits the available evidence for certain questions and cross-platform comparisons.
+
+The original score definitions are preserved in the [evaluation codebook](results/evaluation_codebook.csv).
+
+## 4. Textual Evidence Extraction
+
+Textual evidence was extracted from the original PDFs, annotated DOCX files, and structured results CSV.
+
+### Original ToS Documents
+
+| Extracted Content | Count | Description |
+| --- | ---: | --- |
+| PDF documents | 101 | Individual original ToS files |
+| PDF pages | 1,602 | Total pages across all 101 PDFs |
+| PDF words | 764,713 | Total words extracted from the PDF documents |
+
+These counts include the unassigned `PayU.pdf` and therefore describe the original PDF collection rather than the final platform-mapped document collection.
+
+### Reviewer Annotations
+
+| Extracted Content | Count | Description |
+| --- | ---: | --- |
+| Annotated DOCX documents | 199 | Individual documents from the two reviewers |
+| Reviewer comments | 5,887 | Individual reviewer observations extracted from the DOCX documents |
+| Comments with complete, nonempty text anchors | 5,886 | Reviewer comments associated with a complete, nonempty original text passage |
+| Comments without complete, nonempty text anchors | 1 | Reviewer comment that did not satisfy the anchor completeness condition |
+
+A **reviewer comment** contains an observation about a particular part of a ToS document. A **text anchor** is the original passage to which that observation refers.
+
+Of the 5,887 extracted reviewer comments, 5,886 had complete, nonempty associated text passages. This count represents comments with text anchors, not the number of words, unique passages, or verified PDF page locations.
+
+### Supporting CSV Quotations
+
+A total of 200 individual nonempty quotations were extracted from the structured results CSV.
+
+### Key Discoveries
+
+- Original PDF text provides direct documentary evidence.
+- Reviewer comments provide observations and interpretations of contractual passages.
+- Text anchors identify the original passages discussed by reviewers.
+- CSV quotations provide additional textual evidence recorded in the structured dataset.
+- Extracting a reviewer text anchor does not establish its exact location in the original PDF.
+
+These evidence types are preserved separately with traceable source identifiers.
+
+## 5. Graph Schema & Design Foundation
+
+The exploratory analysis identified meaningful connections between platforms, documents, reviewer annotations, evaluation criteria, and recorded scores.
+
+All 100 platforms contain reviewer annotations and at least two distinct candidate criterion references associated with anchored text.
+
+These relationships provide a foundation for connecting structured evaluations with textual evidence and investigating multi-hop retrieval.
+
+### Graph Schema
+
+![ClauseLens Property Graph Schema](figures/graph_schema.png)
+
+*The resulting property graph schema is shown as a design reference. Its detailed design, provenance validation, and Neo4j implementation are covered in Task 2.*
+
+### EDA-Driven Design Decisions
+
+| EDA Discovery | Resulting Design Decision |
 | --- | --- |
-| `canonical_platform_master.csv` | Platform metadata and candidate source mappings |
-| `canonical_pdf_page_index.csv`, `pdf_page_evidence.jsonl` | Page identifiers and extracted PDF text |
-| `canonical_annotation_index.csv`, `annotated_comment_evidence.jsonl` | Reviewer comments and anchored evidence |
-| `platform_criterion_scores.csv`, `evaluation_codebook.csv` | Recorded scores, missingness and criterion meanings |
-| `csv_pullout_evidence.jsonl` | Original quotations extracted from the results CSV |
-| `criterion_coverage.csv`, `csv_missingness.csv`, `figures/` | EDA summaries and visualisations |
-| `REVIEW_filename_aliases.csv`, `REVIEW_annotation_spotcheck.csv` | Source-review inputs |
-| `five_multihop_candidate_questions.csv` | Five preliminary questions with evidence IDs, not validated benchmark gold questions |
-| `critical_checks.csv`, `reproducibility.json` | Validation results and execution metadata |
+| Multiple evidence sources per platform | Preserve platform, document, page, and annotation entities separately. |
+| Criterion-dependent score meanings | Represent evaluation criteria and score definitions explicitly. |
+| Missing evaluation scores | Preserve missing values rather than assigning artificial scores. |
+| Reviewer comments linked to original passages | Maintain annotation relationships and source provenance. |
+| Potential connections between annotations and criteria | Support relationship-based and multi-hop evidence retrieval. |
 
-## Reproduction and scope
+Five preliminary multi-hop questions were prepared to investigate retrieval feasibility. These were development candidates, not the final evaluation benchmark.
 
-Run the notebook with the original dataset attached in Kaggle (ZIP or extracted folder). The recorded run used Python 3.13.18, pandas, NumPy, Matplotlib, pypdf and CPU execution; no GPU is required. The notebook automatically discovers the source and exports its results.
+## 6. Task Outputs
 
-All 12 automated checks passed. Filename aliases and annotation spot-checks remained flagged for review at the end of Task 1. The original PDF counts include the unassigned PayU document. Candidate criterion tags are not independently verified legal judgements, and these historical documents do not establish current platform policies.
+The executed notebook contains the complete data exploration, extraction, visualisation, and preparation workflow.
 
-**Handoff to Task 2:** The canonical tables, evidence IDs and review files provide the inputs for provenance validation, property-graph design and Neo4j Aura ingestion. Task 1 establishes data readiness; it does not measure GraphRAG or Vector RAG performance.
+| Resource | Contents |
+| --- | --- |
+| Task 1 notebook | Complete executed analysis |
+| [figures/](figures/) | EDA visualisations and graph schema reference |
+| [results/](results/) | Selected analytical results and evaluation definitions 
+
+### Selected Results
+
+| File | Description |
+| --- | --- |
+| [criterion_coverage.csv](results/criterion_coverage.csv) | Recorded and missing score counts for each criterion |
+| [score_distributions.csv](results/score_distributions.csv) | Distribution of recorded evaluation scores |
+| [csv_missingness.csv](results/csv_missingness.csv) | Missing-value analysis across dataset fields |
+| [evaluation_codebook.csv](results/evaluation_codebook.csv) | Evaluation criteria and score-specific definitions |
+| [platform_source_mapping.csv](results/platform_source_mapping.csv) | Candidate mappings between platforms and source documents |
+| [relationship_feasibility_eda.csv](results/relationship_feasibility_eda.csv) | Annotation coverage and potential graph relationships |
+
+---
+
+**Outcome:** Task 1 establishes a source-grounded data foundation by identifying data quality issues, extracting structured and textual evidence, and informing the subsequent graph and retrieval system design.
