@@ -315,13 +315,6 @@ ORDER BY score
 
 Observed results:
 
-| Criterion | Recorded Score | Platform Count |
-| --- | ---: | ---: |
-| ltd | -1 | 72 |
-| ltd | 0 | 15 |
-| ltd | 1 | 13 |
-| **Total** | | **100** |
-
 ![Neo4j Aggregation Result](figures/neo4j_aggregation.png)
 
 **Verification:** The graph supports exact cross-platform aggregation using recorded structured scores.
