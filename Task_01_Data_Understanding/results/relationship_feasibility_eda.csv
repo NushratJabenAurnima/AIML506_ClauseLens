@@ -1,0 +1,101 @@
+platform_id,platform,sector,pdf_match,ann1_match,ann2_match,comments,anchored,reviewers,criteria_with_anchored_tag,candidate_2plus_criteria
+1,Baidu AI Cloud,Cloud storage,exact_normalized,exact_normalized,exact_normalized,100,100,2,17,True
+2,Dropbox,Cloud storage,exact_normalized,exact_normalized,exact_normalized,93,93,2,17,True
+3,iCloud,Cloud storage,exact_normalized,exact_normalized,exact_normalized,74,74,2,15,True
+4,Oktawave,Cloud storage,exact_normalized,exact_normalized,exact_normalized,39,39,2,9,True
+5,OVH,Cloud storage,exact_normalized,exact_normalized,exact_normalized,89,89,2,16,True
+6,Discord,Communication,exact_normalized,exact_normalized,exact_normalized,83,83,2,20,True
+7,GG,Communication,exact_normalized,exact_normalized,exact_normalized,40,40,2,7,True
+8,Line,Communication,exact_normalized,exact_normalized,exact_normalized,48,48,2,14,True
+9,Signal,Communication,exact_normalized,exact_normalized,exact_normalized,31,31,2,11,True
+10,Telegram,Communication,exact_normalized,exact_normalized,exact_normalized,4,4,2,2,True
+11,Viber,Communication,exact_normalized,exact_normalized,exact_normalized,99,99,2,17,True
+12,Zoom,Communication,exact_normalized,exact_normalized,exact_normalized,47,47,2,14,True
+13,Badoo,Dating,exact_normalized,exact_normalized,exact_normalized,62,62,2,14,True
+14,EliteSingles,Dating,exact_normalized,exact_normalized,exact_normalized,24,24,2,6,True
+15,Match.com,Dating,exact_normalized,exact_normalized,exact_normalized,68,68,2,14,True
+16,Sympatia.pl,Dating,exact_normalized,exact_normalized,exact_normalized,51,51,2,13,True
+17,Tinder,Dating,exact_normalized,exact_normalized,exact_normalized,72,72,2,16,True
+18,BLIK,Finance,exact_normalized,unmatched,exact_normalized,16,16,1,2,True
+19,Crypto.com,Finance,exact_normalized,exact_normalized,exact_normalized,113,113,2,13,True
+20,eToro,Finance,exact_normalized,exact_normalized,exact_normalized,105,105,2,18,True
+21,LetyShops,Finance,exact_normalized,exact_normalized,exact_normalized,63,63,2,9,True
+22,PAYBACK,Finance,exact_normalized,exact_normalized,exact_normalized,38,38,2,5,True
+23,PayPal,Finance,exact_normalized,exact_normalized,exact_normalized,65,65,2,11,True
+24,PayPay,Finance,exact_normalized,exact_normalized,exact_normalized,40,40,2,15,True
+25,DoorDash,Food,exact_normalized,exact_normalized,exact_normalized,71,71,2,19,True
+26,FineDine,Food,exact_normalized,exact_normalized,exact_normalized,53,53,2,14,True
+27,Glovo,Food,exact_normalized,exact_normalized,exact_normalized,65,65,2,13,True
+28,Krakowskie Smaki,Food,exact_normalized,exact_normalized,exact_normalized,19,19,2,8,True
+29,Pyszne.pl,Food,exact_normalized,exact_normalized,exact_normalized,16,16,2,2,True
+30,Wolt,Food,exact_normalized,exact_normalized,exact_normalized,37,37,2,9,True
+31,Uber,Transport,exact_normalized,exact_normalized,exact_normalized,52,52,2,12,True
+32,Clash of Clans (Supercell),Games,alias_candidate_verify,alias_candidate_verify,alias_candidate_verify,80,80,2,18,True
+33,Electronic Arts,Games,alias_candidate_verify,alias_candidate_verify,alias_candidate_verify,64,64,2,16,True
+34,Fortnite (Epic Games),Games,alias_candidate_verify,alias_candidate_verify,alias_candidate_verify,76,76,2,17,True
+35,Niantic,Games,exact_normalized,exact_normalized,exact_normalized,96,96,2,18,True
+36,SQUARE ENIX,Games,exact_normalized,exact_normalized,exact_normalized,94,94,2,17,True
+37,Steam,Games,exact_normalized,exact_normalized,exact_normalized,62,62,2,14,True
+38,The Witcher: Monster Slayer (Spokko),Games,alias_candidate_verify,alias_candidate_verify,alias_candidate_verify,111,111,2,20,True
+39,Ubisoft,Games,exact_normalized,exact_normalized,exact_normalized,71,71,2,16,True
+40,FollowMyHealth,Health,exact_normalized,exact_normalized,exact_normalized,38,38,2,14,True
+41,Maya,Health,exact_normalized,exact_normalized,exact_normalized,48,48,2,14,True
+42,Sleep Cycle,Health,exact_normalized,exact_normalized,exact_normalized,11,11,2,4,True
+43,ZnanyLekarz,Health,exact_normalized,exact_normalized,exact_normalized,45,45,2,11,True
+44,Spotify,Music,exact_normalized,exact_normalized,exact_normalized,119,119,2,21,True
+45,Tidal,Music,exact_normalized,exact_normalized,exact_normalized,51,51,2,15,True
+46,AliExpress,Shopping,exact_normalized,exact_normalized,exact_normalized,82,82,2,17,True
+47,Allegro,Shopping,exact_normalized,exact_normalized,exact_normalized,63,63,2,12,True
+48,Amazon,Shopping,alias_candidate_verify,exact_normalized,exact_normalized,60,60,2,9,True
+49,SHEIN,Shopping,exact_normalized,exact_normalized,exact_normalized,74,74,2,14,True
+50,Vinted,Shopping,exact_normalized,exact_normalized,exact_normalized,67,67,2,12,True
+51,Zalando,Shopping,exact_normalized,exact_normalized,exact_normalized,12,12,2,2,True
+52,Albicla,Social,exact_normalized,exact_normalized,exact_normalized,34,34,2,8,True
+53,LinkedIn,Social,exact_normalized,exact_normalized,exact_normalized,61,61,2,17,True
+54,Meta,Social,exact_normalized,exact_normalized,exact_normalized,53,53,2,13,True
+55,Pinterest,Social,exact_normalized,exact_normalized,exact_normalized,69,69,2,18,True
+56,Quora,Social,exact_normalized,exact_normalized,exact_normalized,62,62,2,16,True
+57,Reddit,Social,exact_normalized,exact_normalized,exact_normalized,62,62,2,14,True
+58,Snapchat,Social,exact_normalized,exact_normalized,exact_normalized,80,80,2,18,True
+59,TikTok,Social,exact_normalized,exact_normalized,exact_normalized,74,74,2,17,True
+60,Twitter,Social,exact_normalized,exact_normalized,exact_normalized,49,49,2,14,True
+61,Zenly,Social,exact_normalized,exact_normalized,exact_normalized,40,40,2,12,True
+62,adidas,Sport,exact_normalized,exact_normalized,exact_normalized,52,52,2,14,True
+63,Keep,Sport,exact_normalized,exact_normalized,exact_normalized,66,66,2,15,True
+64,MultiSport,Sport,exact_normalized,exact_normalized,exact_normalized,32,32,2,7,True
+65,MyFitnessPal,Sport,exact_normalized,exact_normalized,exact_normalized,108,108,2,19,True
+66,Nike,Sport,exact_normalized,exact_normalized,exact_normalized,74,74,2,17,True
+67,Strava,Sport,exact_normalized,exact_normalized,exact_normalized,97,97,2,20,True
+68,BlaBlaCar,Transport,exact_normalized,exact_normalized,exact_normalized,34,34,2,11,True
+69,Bolt,Transport,exact_normalized,exact_normalized,exact_normalized,54,54,2,13,True
+70,FREE NOW,Transport,alias_candidate_verify,alias_candidate_verify,alias_candidate_verify,31,31,2,7,True
+71,Gett,Transport,exact_normalized,exact_normalized,exact_normalized,54,54,2,12,True
+72,iTaxi,Transport,exact_normalized,exact_normalized,exact_normalized,31,31,2,8,True
+73,Lyft,Transport,exact_normalized,exact_normalized,exact_normalized,61,61,2,13,True
+74,Booking.com,Travel,exact_normalized,exact_normalized,exact_normalized,53,53,2,10,True
+75,Hotels.com,Travel,exact_normalized,exact_normalized,exact_normalized,51,51,2,15,True
+76,KAYAK,Travel,exact_normalized,exact_normalized,exact_normalized,44,44,2,15,True
+77,moBiLET,Travel,exact_normalized,exact_normalized,exact_normalized,35,35,2,6,True
+78,Skyscanner,Travel,exact_normalized,exact_normalized,exact_normalized,43,43,2,13,True
+79,TripAdvisor,Travel,exact_normalized,exact_normalized,exact_normalized,75,75,2,17,True
+80,trivago,Travel,exact_normalized,exact_normalized,exact_normalized,28,28,2,7,True
+81,Yanosik,Travel,exact_normalized,exact_normalized,exact_normalized,29,29,2,10,True
+82,Adobe,Various,exact_normalized,exact_normalized,exact_normalized,84,84,2,18,True
+83,Apple,Various,exact_normalized,exact_normalized,exact_normalized,52,52,2,14,True
+84,Cisco,Various,exact_normalized,exact_normalized,exact_normalized,50,50,2,14,True
+85,Google,Various,exact_normalized,exact_normalized,exact_normalized,61,60,2,17,True
+86,Microsoft,Various,exact_normalized,exact_normalized,exact_normalized,101,101,2,17,True
+87,Yahoo,Various,exact_normalized,exact_normalized,exact_normalized,61,61,2,19,True
+88,ABEMA,Video,exact_normalized,exact_normalized,exact_normalized,36,36,2,11,True
+89,Dailymotion,Video,exact_normalized,exact_normalized,exact_normalized,42,42,2,13,True
+90,HBO GO,Video,exact_normalized,exact_normalized,exact_normalized,52,52,2,11,True
+91,Netflix,Video,exact_normalized,exact_normalized,exact_normalized,30,30,2,7,True
+92,Twitch,Video,exact_normalized,exact_normalized,exact_normalized,90,90,2,18,True
+93,Against Gravity,Video,alias_candidate_verify,alias_candidate_verify,alias_candidate_verify,40,40,2,10,True
+94,YouTube,Video,exact_normalized,exact_normalized,exact_normalized,37,37,2,10,True
+95,DingTalk,Work,exact_normalized,exact_normalized,exact_normalized,59,59,2,16,True
+96,Evernote,Work,exact_normalized,exact_normalized,exact_normalized,55,55,2,16,True
+97,Pracuj.pl,Work,exact_normalized,exact_normalized,exact_normalized,46,46,2,12,True
+98,Slack,Work,exact_normalized,exact_normalized,exact_normalized,44,44,2,9,True
+99,Toggl,Work,exact_normalized,exact_normalized,exact_normalized,61,61,2,18,True
+100,ZipRecruiter,Work,exact_normalized,exact_normalized,exact_normalized,149,149,2,21,True

@@ -1,0 +1,101 @@
+platform_id,platform,sector,language,pdf_file,pdf_match,ann1_file,ann1_match,ann2_file,ann2_match
+1,Baidu AI Cloud,Cloud storage,ENG,Clear ToS/Baidu AI Cloud.pdf,exact_normalized,Annotated ToS/Annotator 1/Baidu AI Cloud.docx,exact_normalized,Annotated ToS/Annotator 2/Baidu AI Cloud.docx,exact_normalized
+2,Dropbox,Cloud storage,ENG,Clear ToS/Dropbox.pdf,exact_normalized,Annotated ToS/Annotator 1/Dropbox.docx,exact_normalized,Annotated ToS/Annotator 2/Dropbox.docx,exact_normalized
+3,iCloud,Cloud storage,ENG,Clear ToS/iCloud.pdf,exact_normalized,Annotated ToS/Annotator 1/iCloud.docx,exact_normalized,Annotated ToS/Annotator 2/iCloud.docx,exact_normalized
+4,Oktawave,Cloud storage,ENG,Clear ToS/Oktawave.pdf,exact_normalized,Annotated ToS/Annotator 1/Oktawave.docx,exact_normalized,Annotated ToS/Annotator 2/Oktawave.docx,exact_normalized
+5,OVH,Cloud storage,ENG,Clear ToS/OVH.pdf,exact_normalized,Annotated ToS/Annotator 1/OVH.docx,exact_normalized,Annotated ToS/Annotator 2/OVH.docx,exact_normalized
+6,Discord,Communication,ENG,Clear ToS/Discord.pdf,exact_normalized,Annotated ToS/Annotator 1/Discord.docx,exact_normalized,Annotated ToS/Annotator 2/Discord.docx,exact_normalized
+7,GG,Communication,ENG,Clear ToS/GG.pdf,exact_normalized,Annotated ToS/Annotator 1/GG.docx,exact_normalized,Annotated ToS/Annotator 2/GG.docx,exact_normalized
+8,Line,Communication,ENG,Clear ToS/Line.pdf,exact_normalized,Annotated ToS/Annotator 1/Line.docx,exact_normalized,Annotated ToS/Annotator 2/Line.docx,exact_normalized
+9,Signal,Communication,ENG,Clear ToS/Signal.pdf,exact_normalized,Annotated ToS/Annotator 1/Signal.docx,exact_normalized,Annotated ToS/Annotator 2/Signal.docx,exact_normalized
+10,Telegram,Communication,ENG,Clear ToS/Telegram.pdf,exact_normalized,Annotated ToS/Annotator 1/Telegram.docx,exact_normalized,Annotated ToS/Annotator 2/Telegram.docx,exact_normalized
+11,Viber,Communication,ENG,Clear ToS/Viber.pdf,exact_normalized,Annotated ToS/Annotator 1/Viber.docx,exact_normalized,Annotated ToS/Annotator 2/Viber.docx,exact_normalized
+12,Zoom,Communication,ENG,Clear ToS/Zoom.pdf,exact_normalized,Annotated ToS/Annotator 1/Zoom.docx,exact_normalized,Annotated ToS/Annotator 2/Zoom.docx,exact_normalized
+13,Badoo,Dating,ENG,Clear ToS/Badoo.pdf,exact_normalized,Annotated ToS/Annotator 1/Badoo.docx,exact_normalized,Annotated ToS/Annotator 2/Badoo.docx,exact_normalized
+14,EliteSingles,Dating,ENG,Clear ToS/EliteSingles.pdf,exact_normalized,Annotated ToS/Annotator 1/EliteSingles.docx,exact_normalized,Annotated ToS/Annotator 2/EliteSingles.docx,exact_normalized
+15,Match.com,Dating,ENG,Clear ToS/Match.com.pdf,exact_normalized,Annotated ToS/Annotator 1/Match.com.docx,exact_normalized,Annotated ToS/Annotator 2/Match.com.docx,exact_normalized
+16,Sympatia.pl,Dating,PL,Clear ToS/Sympatia.pl.pdf,exact_normalized,Annotated ToS/Annotator 1/Sympatia.pl.docx,exact_normalized,Annotated ToS/Annotator 2/Sympatia.pl.docx,exact_normalized
+17,Tinder,Dating,ENG,Clear ToS/Tinder.pdf,exact_normalized,Annotated ToS/Annotator 1/Tinder.docx,exact_normalized,Annotated ToS/Annotator 2/Tinder.docx,exact_normalized
+18,BLIK,Finance,ENG,Clear ToS/Blik.pdf,exact_normalized,,unmatched,Annotated ToS/Annotator 2/Blik.docx,exact_normalized
+19,Crypto.com,Finance,ENG,Clear ToS/Crypto.com.pdf,exact_normalized,Annotated ToS/Annotator 1/Crypto.com.docx,exact_normalized,Annotated ToS/Annotator 2/Crypto.com.docx,exact_normalized
+20,eToro,Finance,ENG,Clear ToS/eToro.pdf,exact_normalized,Annotated ToS/Annotator 1/eToro.docx,exact_normalized,Annotated ToS/Annotator 2/eToro.docx,exact_normalized
+21,LetyShops,Finance,ENG,Clear ToS/LetyShops.pdf,exact_normalized,Annotated ToS/Annotator 1/LetyShops.docx,exact_normalized,Annotated ToS/Annotator 2/LetyShops.docx,exact_normalized
+22,PAYBACK,Finance,PL,Clear ToS/PAYBACK.pdf,exact_normalized,Annotated ToS/Annotator 1/PAYBACK.docx,exact_normalized,Annotated ToS/Annotator 2/PAYBACK.docx,exact_normalized
+23,PayPal,Finance,ENG,Clear ToS/PayPal.pdf,exact_normalized,Annotated ToS/Annotator 1/PayPal.docx,exact_normalized,Annotated ToS/Annotator 2/PayPal.docx,exact_normalized
+24,PayPay,Finance,ENG,Clear ToS/PayPay.pdf,exact_normalized,Annotated ToS/Annotator 1/PayPay.docx,exact_normalized,Annotated ToS/Annotator 2/PayPay.docx,exact_normalized
+25,DoorDash,Food,ENG,Clear ToS/DoorDash.pdf,exact_normalized,Annotated ToS/Annotator 1/DoorDash.docx,exact_normalized,Annotated ToS/Annotator 2/DoorDash.docx,exact_normalized
+26,FineDine,Food,ENG,Clear ToS/FineDine.pdf,exact_normalized,Annotated ToS/Annotator 1/FineDine.docx,exact_normalized,Annotated ToS/Annotator 2/FineDine.docx,exact_normalized
+27,Glovo,Food,ENG,Clear ToS/Glovo.pdf,exact_normalized,Annotated ToS/Annotator 1/Glovo.docx,exact_normalized,Annotated ToS/Annotator 2/Glovo.docx,exact_normalized
+28,Krakowskie Smaki,Food,ENG,Clear ToS/Krakowskie Smaki.pdf,exact_normalized,Annotated ToS/Annotator 1/Krakowskie Smaki.docx,exact_normalized,Annotated ToS/Annotator 2/Krakowskie Smaki.docx,exact_normalized
+29,Pyszne.pl,Food,PL,Clear ToS/Pyszne.pl.pdf,exact_normalized,Annotated ToS/Annotator 1/Pyszne.pl.docx,exact_normalized,Annotated ToS/Annotator 2/Pyszne.pl.docx,exact_normalized
+30,Wolt,Food,ENG,Clear ToS/Wolt.pdf,exact_normalized,Annotated ToS/Annotator 1/Wolt.docx,exact_normalized,Annotated ToS/Annotator 2/Wolt.docx,exact_normalized
+31,Uber,Transport,ENG,Clear ToS/Uber.pdf,exact_normalized,Annotated ToS/Annotator 1/Uber.docx,exact_normalized,Annotated ToS/Annotator 2/Uber.docx,exact_normalized
+32,Clash of Clans (Supercell),Games,ENG,Clear ToS/Supercell.pdf,alias_candidate_verify,Annotated ToS/Annotator 1/Supercell.docx,alias_candidate_verify,Annotated ToS/Annotator 2/Supercell.docx,alias_candidate_verify
+33,Electronic Arts,Games,ENG,Clear ToS/EA.pdf,alias_candidate_verify,Annotated ToS/Annotator 1/EA.docx,alias_candidate_verify,Annotated ToS/Annotator 2/EA.docx,alias_candidate_verify
+34,Fortnite (Epic Games),Games,ENG,Clear ToS/Epic Games.pdf,alias_candidate_verify,Annotated ToS/Annotator 1/Epic Games.docx,alias_candidate_verify,Annotated ToS/Annotator 2/Epic Games.docx,alias_candidate_verify
+35,Niantic,Games,ENG,Clear ToS/Niantic.pdf,exact_normalized,Annotated ToS/Annotator 1/Niantic.docx,exact_normalized,Annotated ToS/Annotator 2/Niantic.docx,exact_normalized
+36,SQUARE ENIX,Games,ENG,Clear ToS/SQUARE ENIX.pdf,exact_normalized,Annotated ToS/Annotator 1/SQUARE ENIX.docx,exact_normalized,Annotated ToS/Annotator 2/SQUARE ENIX.docx,exact_normalized
+37,Steam,Games,ENG,Clear ToS/Steam.pdf,exact_normalized,Annotated ToS/Annotator 1/Steam.docx,exact_normalized,Annotated ToS/Annotator 2/Steam.docx,exact_normalized
+38,The Witcher: Monster Slayer (Spokko),Games,ENG,Clear ToS/The Witcher - Monster Slayer.pdf,alias_candidate_verify,Annotated ToS/Annotator 1/The Witcher - Monster Slayer.docx,alias_candidate_verify,Annotated ToS/Annotator 2/The Witcher - Monster Slayer.docx,alias_candidate_verify
+39,Ubisoft,Games,ENG,Clear ToS/Ubisoft.pdf,exact_normalized,Annotated ToS/Annotator 1/Ubisoft.docx,exact_normalized,Annotated ToS/Annotator 2/Ubisoft.docx,exact_normalized
+40,FollowMyHealth,Health,ENG,Clear ToS/FollowMyHealth.pdf,exact_normalized,Annotated ToS/Annotator 1/FollowMyHealth.docx,exact_normalized,Annotated ToS/Annotator 2/FollowMyHealth.docx,exact_normalized
+41,Maya,Health,ENG,Clear ToS/Maya.pdf,exact_normalized,Annotated ToS/Annotator 1/Maya.docx,exact_normalized,Annotated ToS/Annotator 2/Maya.docx,exact_normalized
+42,Sleep Cycle,Health,ENG,Clear ToS/Sleep Cycle.pdf,exact_normalized,Annotated ToS/Annotator 1/Sleep Cycle.docx,exact_normalized,Annotated ToS/Annotator 2/Sleep Cycle.docx,exact_normalized
+43,ZnanyLekarz,Health,PL,Clear ToS/ZnanyLekarz.pdf,exact_normalized,Annotated ToS/Annotator 1/ZnanyLekarz.docx,exact_normalized,Annotated ToS/Annotator 2/ZnanyLekarz.docx,exact_normalized
+44,Spotify,Music,ENG,Clear ToS/Spotify.pdf,exact_normalized,Annotated ToS/Annotator 1/Spotify.docx,exact_normalized,Annotated ToS/Annotator 2/Spotify.docx,exact_normalized
+45,Tidal,Music,ENG,Clear ToS/Tidal.pdf,exact_normalized,Annotated ToS/Annotator 1/Tidal.docx,exact_normalized,Annotated ToS/Annotator 2/Tidal.docx,exact_normalized
+46,AliExpress,Shopping,ENG,Clear ToS/Aliexpress.pdf,exact_normalized,Annotated ToS/Annotator 1/Aliexpress.docx,exact_normalized,Annotated ToS/Annotator 2/Aliexpress.docx,exact_normalized
+47,Allegro,Shopping,ENG,Clear ToS/Allegro.pdf,exact_normalized,Annotated ToS/Annotator 1/Allegro.docx,exact_normalized,Annotated ToS/Annotator 2/Allegro.docx,exact_normalized
+48,Amazon,Shopping,PL,Clear ToS/Amazon.pl.pdf,alias_candidate_verify,Annotated ToS/Annotator 1/Amazon.docx,exact_normalized,Annotated ToS/Annotator 2/Amazon.docx,exact_normalized
+49,SHEIN,Shopping,ENG,Clear ToS/SHEIN.pdf,exact_normalized,Annotated ToS/Annotator 1/SHEIN.docx,exact_normalized,Annotated ToS/Annotator 2/SHEIN.docx,exact_normalized
+50,Vinted,Shopping,PL,Clear ToS/Vinted.pdf,exact_normalized,Annotated ToS/Annotator 1/Vinted.docx,exact_normalized,Annotated ToS/Annotator 2/Vinted.docx,exact_normalized
+51,Zalando,Shopping,PL,Clear ToS/Zalando.pdf,exact_normalized,Annotated ToS/Annotator 1/Zalando.docx,exact_normalized,Annotated ToS/Annotator 2/Zalando.docx,exact_normalized
+52,Albicla,Social,PL,Clear ToS/ALBICLA.pdf,exact_normalized,Annotated ToS/Annotator 1/ALBICLA.docx,exact_normalized,Annotated ToS/Annotator 2/ALBICLA.docx,exact_normalized
+53,LinkedIn,Social,ENG,Clear ToS/LinkedIn.pdf,exact_normalized,Annotated ToS/Annotator 1/LinkedIn.docx,exact_normalized,Annotated ToS/Annotator 2/LinkedIn.docx,exact_normalized
+54,Meta,Social,ENG,Clear ToS/Meta.pdf,exact_normalized,Annotated ToS/Annotator 1/Meta.docx,exact_normalized,Annotated ToS/Annotator 2/Meta.docx,exact_normalized
+55,Pinterest,Social,ENG,Clear ToS/Pinterest.pdf,exact_normalized,Annotated ToS/Annotator 1/Pinterest.docx,exact_normalized,Annotated ToS/Annotator 2/Pinterest.docx,exact_normalized
+56,Quora,Social,ENG,Clear ToS/Quora.pdf,exact_normalized,Annotated ToS/Annotator 1/Quora.docx,exact_normalized,Annotated ToS/Annotator 2/Quora.docx,exact_normalized
+57,Reddit,Social,ENG,Clear ToS/Reddit.pdf,exact_normalized,Annotated ToS/Annotator 1/Reddit.docx,exact_normalized,Annotated ToS/Annotator 2/Reddit.docx,exact_normalized
+58,Snapchat,Social,ENG,Clear ToS/Snapchat.pdf,exact_normalized,Annotated ToS/Annotator 1/Snapchat.docx,exact_normalized,Annotated ToS/Annotator 2/Snapchat.docx,exact_normalized
+59,TikTok,Social,ENG,Clear ToS/TikTok.pdf,exact_normalized,Annotated ToS/Annotator 1/TikTok.docx,exact_normalized,Annotated ToS/Annotator 2/TikTok.docx,exact_normalized
+60,Twitter,Social,ENG,Clear ToS/Twitter.pdf,exact_normalized,Annotated ToS/Annotator 1/Twitter.docx,exact_normalized,Annotated ToS/Annotator 2/Twitter.docx,exact_normalized
+61,Zenly,Social,ENG,Clear ToS/Zenly.pdf,exact_normalized,Annotated ToS/Annotator 1/Zenly.docx,exact_normalized,Annotated ToS/Annotator 2/Zenly.docx,exact_normalized
+62,adidas,Sport,ENG,Clear ToS/adidas.pdf,exact_normalized,Annotated ToS/Annotator 1/adidas.docx,exact_normalized,Annotated ToS/Annotator 2/adidas.docx,exact_normalized
+63,Keep,Sport,ENG,Clear ToS/Keep.pdf,exact_normalized,Annotated ToS/Annotator 1/Keep.docx,exact_normalized,Annotated ToS/Annotator 2/Keep.docx,exact_normalized
+64,MultiSport,Sport,ENG,Clear ToS/MultiSport.pdf,exact_normalized,Annotated ToS/Annotator 1/MultiSport.docx,exact_normalized,Annotated ToS/Annotator 2/MultiSport.docx,exact_normalized
+65,MyFitnessPal,Sport,ENG,Clear ToS/MyFitnessPal.pdf,exact_normalized,Annotated ToS/Annotator 1/MyFitnessPal.docx,exact_normalized,Annotated ToS/Annotator 2/MyFitnessPal.docx,exact_normalized
+66,Nike,Sport,ENG,Clear ToS/Nike.pdf,exact_normalized,Annotated ToS/Annotator 1/Nike.docx,exact_normalized,Annotated ToS/Annotator 2/Nike.docx,exact_normalized
+67,Strava,Sport,ENG,Clear ToS/Strava.pdf,exact_normalized,Annotated ToS/Annotator 1/Strava.docx,exact_normalized,Annotated ToS/Annotator 2/Strava.docx,exact_normalized
+68,BlaBlaCar,Transport,ENG,Clear ToS/BlaBlaCar.pdf,exact_normalized,Annotated ToS/Annotator 1/BlaBlaCar.docx,exact_normalized,Annotated ToS/Annotator 2/BlaBlaCar.docx,exact_normalized
+69,Bolt,Transport,ENG,Clear ToS/Bolt.pdf,exact_normalized,Annotated ToS/Annotator 1/Bolt.docx,exact_normalized,Annotated ToS/Annotator 2/Bolt.docx,exact_normalized
+70,FREE NOW,Transport,ENG,Clear ToS/MyTaxi.pdf,alias_candidate_verify,Annotated ToS/Annotator 1/MyTaxi.docx,alias_candidate_verify,Annotated ToS/Annotator 2/MyTaxi.docx,alias_candidate_verify
+71,Gett,Transport,ENG,Clear ToS/Gett.pdf,exact_normalized,Annotated ToS/Annotator 1/Gett.docx,exact_normalized,Annotated ToS/Annotator 2/Gett.docx,exact_normalized
+72,iTaxi,Transport,PL,Clear ToS/iTaxi.pdf,exact_normalized,Annotated ToS/Annotator 1/iTaxi.docx,exact_normalized,Annotated ToS/Annotator 2/iTaxi.docx,exact_normalized
+73,Lyft,Transport,ENG,Clear ToS/Lyft.pdf,exact_normalized,Annotated ToS/Annotator 1/Lyft.docx,exact_normalized,Annotated ToS/Annotator 2/Lyft.docx,exact_normalized
+74,Booking.com,Travel,ENG,Clear ToS/Booking.com.pdf,exact_normalized,Annotated ToS/Annotator 1/Booking.com.docx,exact_normalized,Annotated ToS/Annotator 2/Booking.com.docx,exact_normalized
+75,Hotels.com,Travel,ENG,Clear ToS/Hotels.com.pdf,exact_normalized,Annotated ToS/Annotator 1/Hotels.com.docx,exact_normalized,Annotated ToS/Annotator 2/Hotels.com.docx,exact_normalized
+76,KAYAK,Travel,ENG,Clear ToS/KAYAK.pdf,exact_normalized,Annotated ToS/Annotator 1/KAYAK.docx,exact_normalized,Annotated ToS/Annotator 2/KAYAK.docx,exact_normalized
+77,moBiLET,Travel,PL,Clear ToS/moBILET.pdf,exact_normalized,Annotated ToS/Annotator 1/moBILET.docx,exact_normalized,Annotated ToS/Annotator 2/moBILET.docx,exact_normalized
+78,Skyscanner,Travel,ENG,Clear ToS/Skyscanner.pdf,exact_normalized,Annotated ToS/Annotator 1/Skyscanner.docx,exact_normalized,Annotated ToS/Annotator 2/Skyscanner.docx,exact_normalized
+79,TripAdvisor,Travel,ENG,Clear ToS/TripAdvisor.pdf,exact_normalized,Annotated ToS/Annotator 1/TripAdvisor.docx,exact_normalized,Annotated ToS/Annotator 2/TripAdvisor.docx,exact_normalized
+80,trivago,Travel,ENG,Clear ToS/trivago.pdf,exact_normalized,Annotated ToS/Annotator 1/trivago.docx,exact_normalized,Annotated ToS/Annotator 2/trivago.docx,exact_normalized
+81,Yanosik,Travel,PL,Clear ToS/Yanosik.pdf,exact_normalized,Annotated ToS/Annotator 1/Yanosik.docx,exact_normalized,Annotated ToS/Annotator 2/Yanosik.docx,exact_normalized
+82,Adobe,Various,ENG,Clear ToS/Adobe.pdf,exact_normalized,Annotated ToS/Annotator 1/Adobe.docx,exact_normalized,Annotated ToS/Annotator 2/Adobe.docx,exact_normalized
+83,Apple,Various,PL,Clear ToS/Apple.pdf,exact_normalized,Annotated ToS/Annotator 1/Apple.docx,exact_normalized,Annotated ToS/Annotator 2/Apple.docx,exact_normalized
+84,Cisco,Various,ENG,Clear ToS/Cisco.pdf,exact_normalized,Annotated ToS/Annotator 1/Cisco.docx,exact_normalized,Annotated ToS/Annotator 2/Cisco.docx,exact_normalized
+85,Google,Various,ENG,Clear ToS/Google.pdf,exact_normalized,Annotated ToS/Annotator 1/Google.docx,exact_normalized,Annotated ToS/Annotator 2/Google.docx,exact_normalized
+86,Microsoft,Various,ENG,Clear ToS/Microsoft.pdf,exact_normalized,Annotated ToS/Annotator 1/Microsoft.docx,exact_normalized,Annotated ToS/Annotator 2/Microsoft.docx,exact_normalized
+87,Yahoo,Various,ENG,Clear ToS/Yahoo.pdf,exact_normalized,Annotated ToS/Annotator 1/Yahoo.docx,exact_normalized,Annotated ToS/Annotator 2/Yahoo.docx,exact_normalized
+88,ABEMA,Video,ENG,Clear ToS/ABEMA.pdf,exact_normalized,Annotated ToS/Annotator 1/ABEMA.docx,exact_normalized,Annotated ToS/Annotator 2/ABEMA.docx,exact_normalized
+89,Dailymotion,Video,ENG,Clear ToS/Dailymotion.pdf,exact_normalized,Annotated ToS/Annotator 1/Dailymotion.docx,exact_normalized,Annotated ToS/Annotator 2/Dailymotion.docx,exact_normalized
+90,HBO GO,Video,ENG,Clear ToS/HBO GO.pdf,exact_normalized,Annotated ToS/Annotator 1/HBO GO.docx,exact_normalized,Annotated ToS/Annotator 2/HBO GO.docx,exact_normalized
+91,Netflix,Video,ENG,Clear ToS/Netflix.pdf,exact_normalized,Annotated ToS/Annotator 1/Netflix.docx,exact_normalized,Annotated ToS/Annotator 2/Netflix.docx,exact_normalized
+92,Twitch,Video,ENG,Clear ToS/Twitch.pdf,exact_normalized,Annotated ToS/Annotator 1/Twitch.docx,exact_normalized,Annotated ToS/Annotator 2/Twitch.docx,exact_normalized
+93,Against Gravity,Video,ENG,Clear ToS/vod.mdag.pl.pdf,alias_candidate_verify,Annotated ToS/Annotator 1/vod.mdag.pl.docx,alias_candidate_verify,Annotated ToS/Annotator 2/vod.mdag.pl.docx,alias_candidate_verify
+94,YouTube,Video,ENG,Clear ToS/YouTube.pdf,exact_normalized,Annotated ToS/Annotator 1/YouTube.docx,exact_normalized,Annotated ToS/Annotator 2/YouTube.docx,exact_normalized
+95,DingTalk,Work,ENG,Clear ToS/DingTalk.pdf,exact_normalized,Annotated ToS/Annotator 1/DingTalk.docx,exact_normalized,Annotated ToS/Annotator 2/DingTalk.docx,exact_normalized
+96,Evernote,Work,ENG,Clear ToS/Evernote.pdf,exact_normalized,Annotated ToS/Annotator 1/Evernote.docx,exact_normalized,Annotated ToS/Annotator 2/Evernote.docx,exact_normalized
+97,Pracuj.pl,Work,PL,Clear ToS/Pracuj.pl.pdf,exact_normalized,Annotated ToS/Annotator 1/Pracuj.pl.docx,exact_normalized,Annotated ToS/Annotator 2/Pracuj.pl.docx,exact_normalized
+98,Slack,Work,ENG,Clear ToS/Slack.pdf,exact_normalized,Annotated ToS/Annotator 1/Slack.docx,exact_normalized,Annotated ToS/Annotator 2/Slack.docx,exact_normalized
+99,Toggl,Work,ENG,Clear ToS/Toggl.pdf,exact_normalized,Annotated ToS/Annotator 1/Toggl.docx,exact_normalized,Annotated ToS/Annotator 2/Toggl.docx,exact_normalized
+100,ZipRecruiter,Work,ENG,Clear ToS/ZipRecruiter.pdf,exact_normalized,Annotated ToS/Annotator 1/ZipRecruiter.docx,exact_normalized,Annotated ToS/Annotator 2/ZipRecruiter.docx,exact_normalized
