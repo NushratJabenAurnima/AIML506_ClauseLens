@@ -235,7 +235,6 @@ The graph was tested before and after database ingestion.
 | --- | --- |
 | Unique platform IDs | 100 distinct platforms |
 | Platform–criterion combinations | 2,400 unique score positions |
-| Source and technical quality gates | 9/9 passed |
 | Staged relationship endpoint integrity | Passed; no missing endpoints |
 | Staged graph versus Aura node counts | Exact match |
 | Staged graph versus Aura relationship counts | Exact match |
