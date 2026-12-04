@@ -1,0 +1,11 @@
+metric,value,unit,measurement_scope,run_mode,status
+source_preparation_seconds,6.694794086999877,seconds,"Task 1 input discovery/loading, original-source checks and alignment (Cells 2–10)",Existing graph/indexes present; MERGE/check run,Measured
+graph_staging_seconds,2.921565266000016,seconds,"Schema definition, node/edge staging, endpoint validation and CSV export (Cells 11–17)",Existing graph/indexes present; MERGE/check run,Measured
+local_graph_preparation_seconds,9.616359352999893,seconds,Subtotal: source preparation + graph staging,Existing graph/indexes present; MERGE/check run,Measured
+index_setup_seconds,2.7333991020000212,seconds,Constraint/index creation or reuse and initial awaitIndexes; not isolated index construction,Existing graph/indexes present; MERGE/check run,Measured
+node_import_seconds,12.196109939999985,seconds,Batched node UNWIND MERGE wall time,Existing graph/indexes present; MERGE/check run,Measured
+relationship_import_seconds,31.143289667999966,seconds,Batched relationship UNWIND MERGE wall time,Existing graph/indexes present; MERGE/check run,Measured
+combined_import_seconds,43.33939960799995,seconds,Subtotal: node + relationship import,Existing graph/indexes present; MERGE/check run,Measured
+post_import_index_wait_seconds,0.23136957200000552,seconds,Final awaitIndexes after import; not total index construction time,Existing graph/indexes present; MERGE/check run,Measured
+aura_build_seconds,46.30416828199998,seconds,Subtotal: initial setup + both imports + final index wait,Existing graph/indexes present; MERGE/check run,Measured
+total_measured_build_seconds,55.92052763499987,seconds,"Local preparation + Aura build subtotal; excludes Task 1, connection, diagrams, packaging and final verification",Existing graph/indexes present; MERGE/check run,Measured

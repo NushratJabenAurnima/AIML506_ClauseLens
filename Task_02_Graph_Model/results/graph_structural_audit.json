@@ -1,0 +1,18 @@
+{
+  "nodes": 7972,
+  "edges_undirected": 22663,
+  "directed_edges_staged": 22663,
+  "component_count_including_shared_criteria": 1,
+  "largest_component_including_shared_criteria": 7972,
+  "components_without_score_or_definition_hubs": 77,
+  "largest_component_without_score_hubs": 7896,
+  "components_without_any_criterion_hubs": 196,
+  "largest_component_without_any_criterion_hubs": 196,
+  "isolates": 0,
+  "candidate_annotation_tags_total": 4762,
+  "unresolved_shorthand_or_other_tag_candidates": 2277,
+  "newly_recovered_compact_tag_occurrences": 659,
+  "literal_reviewer_criterion_edges_staged_not_legally_verified": 3143,
+  "unique_exact_annotation_pdf_page_links": 3385,
+  "source_aliases_resolved": 7
+}

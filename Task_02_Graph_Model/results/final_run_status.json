@@ -1,0 +1,8 @@
+{
+  "aura_import_requested": true,
+  "aura_connected": true,
+  "aura_verified": true,
+  "aura_result_files_exist": true,
+  "technical_gate_ready": true,
+  "note": "Graph structure is not GraphRAG question answering; Task 3 evaluates retrieval and generation."
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "name": "cl_annotation_text_v1",
+    "state": "ONLINE"
+  },
+  {
+    "name": "cl_page_text_v1",
+    "state": "ONLINE"
+  },
+  {
+    "name": "cl_platform_name_v1",
+    "state": "ONLINE"
+  }
+]

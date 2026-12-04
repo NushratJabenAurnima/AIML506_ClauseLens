@@ -1,0 +1,10 @@
+from_label,relationship,to_label,cardinality,properties,why_it_exists
+CLPlatform,HAS_TOS_DOCUMENT,CLDocument,per platform: 1 PDF; per PDF: 1 platform,approved_mapping,source-evidence-supported PDF assignment
+CLDocument,HAS_PAGE,CLPage,1 : many,"page, source_evidence_id",document-to-page provenance
+CLPlatform,HAS_ANNOTATED_SOURCE,CLAnnotatedSource,per platform: 0–2 DOCX files; per DOCX: 1 platform,"reviewer, source_file",source-evidence-supported historical reviewer DOCX source
+CLAnnotatedSource,CONTAINS_ANNOTATION,CLAnnotation,1 : many,"source_comment_id, evidence_id",explicit annotated-DOCX source provenance for every comment
+CLPlatform,HAS_ANNOTATION,CLAnnotation,1 : many,"reviewer, evidence_id",annotator evidence linked to platform
+CLPlatform,HAS_RECORDED_SCORE,CLCriterion,per platform: 24 criterion slots; per criterion: up to 100 platforms,"value, value_available, source, platform_id",scored study coding; score property may be null
+CLCriterion,HAS_DEFINED_VALUE,CLScoreMeaning,1 : 3,source,score meaning differs by criterion
+CLAnnotation,EXACT_TEXT_IN_PAGE,CLPage,per annotation: 0–1 page; per page: 0–many annotations,"method, legal_meaning_verified",unique full-span normalized text match only
+CLAnnotation,REPORTS_CRITERION_CODE,CLCriterion,many-to-many (optional),"source_file, source_comment_id, reviewer, observed_tag_tokens, reported_score_tokens, occurrence_count, mapping_method, legal_interpretation_verified, claim_type",literal reviewer tag mentions an exact source-defined code; NOT a verified legal conclusion

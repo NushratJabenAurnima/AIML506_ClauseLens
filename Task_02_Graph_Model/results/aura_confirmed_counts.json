@@ -1,0 +1,22 @@
+{
+  "nodes": {
+    "CLPlatform": 100,
+    "CLDocument": 100,
+    "CLPage": 1590,
+    "CLAnnotation": 5887,
+    "CLAnnotatedSource": 199,
+    "CLCriterion": 24,
+    "CLScoreMeaning": 72
+  },
+  "edges": {
+    "HAS_TOS_DOCUMENT": 100,
+    "HAS_PAGE": 1590,
+    "HAS_ANNOTATED_SOURCE": 199,
+    "CONTAINS_ANNOTATION": 5887,
+    "HAS_ANNOTATION": 5887,
+    "HAS_RECORDED_SCORE": 2400,
+    "HAS_DEFINED_VALUE": 72,
+    "EXACT_TEXT_IN_PAGE": 3385,
+    "REPORTS_CRITERION_CODE": 3143
+  }
+}

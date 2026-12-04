@@ -1,0 +1,283 @@
+{
+  "Q1_platform_scores": [
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "IP",
+      "recorded_score": -1
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "acc_del",
+      "recorded_score": -1
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "acc_sus",
+      "recorded_score": -1
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "arb",
+      "recorded_score": 1
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "as_is",
+      "recorded_score": -1
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "c_forum",
+      "recorded_score": -1
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "c_law",
+      "recorded_score": -1
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "class",
+      "recorded_score": 1
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "cnt_del",
+      "recorded_score": -1
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "cnt_retr",
+      "recorded_score": 1
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "com_sys",
+      "recorded_score": -1
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "contr_chg",
+      "recorded_score": -1
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "discret",
+      "recorded_score": -1
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "indemn",
+      "recorded_score": 0
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "interpret",
+      "recorded_score": null
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "ltd",
+      "recorded_score": -1
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "ltd_cap",
+      "recorded_score": 1
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "period",
+      "recorded_score": 0
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "price_chg",
+      "recorded_score": 0
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "recom",
+      "recorded_score": -1
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "serv_chg",
+      "recorded_score": -1
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "sever",
+      "recorded_score": 0
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "suggest",
+      "recorded_score": 0
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "transfer",
+      "recorded_score": 1
+    }
+  ],
+  "Q2_score_meaning": [
+    {
+      "platform": "Baidu AI Cloud",
+      "criterion": "ltd",
+      "recorded_score": -1,
+      "source_defined_meaning": "Unlawful limitation of liablility for damages connected with the use of service, when the company limits its liability for at least one of the following: (a) personal injury or (b) non-performance against consumers or (c) intentionally caused damage"
+    }
+  ],
+  "Q3_cross_platform_comparison": [
+    {
+      "criterion": "ltd",
+      "score": -1,
+      "platforms": 72
+    },
+    {
+      "criterion": "ltd",
+      "score": 0,
+      "platforms": 15
+    },
+    {
+      "criterion": "ltd",
+      "score": 1,
+      "platforms": 13
+    }
+  ],
+  "Q4_pdf_source": [
+    {
+      "platform": "Baidu AI Cloud",
+      "source": "Clear ToS/Baidu AI Cloud.pdf",
+      "page": 1,
+      "excerpt": "Agreements 文档\n2022-01-13"
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "source": "Clear ToS/Baidu AI Cloud.pdf",
+      "page": 2,
+      "excerpt": "2\n3\n3\n3\n3\n5\n9\n10\n11\n12\n14\n15\n16\n16\n16\n18\n18\n19\n20\n21\n23\n24\n25\n27\n27\n27\n28\n28\n目录\n目录\n目录\nBaidu AI Cloud User Service Agreement\nStatement\nGeneral Principles\nAbout Baidu AI Cloud Account\nRights and Obligat"
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "source": "Clear ToS/Baidu AI Cloud.pdf",
+      "page": 3,
+      "excerpt": "Baidu AI Cloud User Service Agreement\nStatement\nRegarding the versions of agreement provided by Baidu AI Cloud China Station, the Chinese version shall prevail, and the\nRegarding the versions of agree"
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "source": "Clear ToS/Baidu AI Cloud.pdf",
+      "page": 4,
+      "excerpt": "permitted by Baidu AI Cloud, you should be a natural person, legal person or other organization with full capacity for civil\nrights and full capacity for civil conduct (hereinafter collectively “legal"
+    },
+    {
+      "platform": "Baidu AI Cloud",
+      "source": "Clear ToS/Baidu AI Cloud.pdf",
+      "page": 5,
+      "excerpt": "4\n. \nAssociated account\nIn general, your Baidu AI Cloud account is your unique identification basis for any activity performed on this website, and\nactivities can be performed independently on this we"
+    }
+  ],
+  "Q5_reviewer_reported_criterion_and_evidence": [
+    {
+      "platform": "ABEMA",
+      "reviewer": "Annotator 1",
+      "reviewer_tag": "ltd",
+      "original_comment": "ltd -1",
+      "method": "literal_source_comment_code",
+      "exact_page_when_known": null,
+      "original_annotation_excerpt": "We shall, in the event that the content of the advertisement information delivered through the Service violates the rights of the User or third parties, or in the event disputes arises due t",
+      "legal_meaning_verified": false
+    },
+    {
+      "platform": "Albicla",
+      "reviewer": "Annotator 1",
+      "reviewer_tag": "ltd",
+      "original_comment": "ltd -1",
+      "method": "literal_source_comment_code",
+      "exact_page_when_known": 4,
+      "original_annotation_excerpt": "b)      niepoprawnego funkcjonowania ALBICLA niebędącego winą umyślną Usługodawcy, na przykład problemów technologicznych, wadliwego funkcjonowania ALBICLA lub braku funkcjonalności;",
+      "legal_meaning_verified": false
+    },
+    {
+      "platform": "Albicla",
+      "reviewer": "Annotator 1",
+      "reviewer_tag": "ltd",
+      "original_comment": "ltd -1; cnt_retr -1",
+      "method": "literal_source_comment_code",
+      "exact_page_when_known": 5,
+      "original_annotation_excerpt": "8.       Użytkownikowi nie przysługują żadne roszczenia związane z utraconymi danymi w związku z korzystaniem z ALBICLA.",
+      "legal_meaning_verified": false
+    },
+    {
+      "platform": "Adobe",
+      "reviewer": "Annotator 1",
+      "reviewer_tag": "ltd",
+      "original_comment": "ltd -1",
+      "method": "literal_source_comment_code",
+      "exact_page_when_known": 11,
+      "original_annotation_excerpt": "you are solely responsible for any damage to your computer system or loss of data that results from the use of and access to any Service or Software",
+      "legal_meaning_verified": false
+    },
+    {
+      "platform": "Adobe",
+      "reviewer": "Annotator 1",
+      "reviewer_tag": "ltd",
+      "original_comment": "ltd -1",
+      "method": "literal_source_comment_code",
+      "exact_page_when_known": 11,
+      "original_annotation_excerpt": "If you post your Content on our servers to publicly Share through the Services, we are not responsible for: (A) any loss, corruption or damage to your Content",
+      "legal_meaning_verified": false
+    },
+    {
+      "platform": "Adobe",
+      "reviewer": "Annotator 1",
+      "reviewer_tag": "ltd",
+      "original_comment": "ltd -1",
+      "method": "literal_source_comment_code",
+      "exact_page_when_known": 11,
+      "original_annotation_excerpt": ", we are not liable to you or anyone else for any special, incidental, indirect, consequential, moral, exemplary or punitive damages whatsoever, regardless of cause, including losses and dam",
+      "legal_meaning_verified": false
+    },
+    {
+      "platform": "AliExpress",
+      "reviewer": "Annotator 1",
+      "reviewer_tag": "ltd",
+      "original_comment": "ltd -1",
+      "method": "literal_source_comment_code",
+      "exact_page_when_known": null,
+      "original_annotation_excerpt": "Alibaba.com shall not be liable for any special, direct, indirect, punitive, incidental or consequential damages or any damages whatsoever (including but not limited to damages for loss of p",
+      "legal_meaning_verified": false
+    },
+    {
+      "platform": "Amazon",
+      "reviewer": "Annotator 1",
+      "reviewer_tag": "ltd",
+      "original_comment": "ltd 0",
+      "method": "literal_source_comment_code",
+      "exact_page_when_known": null,
+      "original_annotation_excerpt": "W zakresie relacji z profesjonalistami (przedsiębiorcami), Amazon nie ponosi odpowiedzialności za (i) straty, które nie zostały spowodowane jakimkolwiek naruszeniem ze strony Amazon, oraz (i",
+      "legal_meaning_verified": false
+    },
+    {
+      "platform": "Amazon",
+      "reviewer": "Annotator 1",
+      "reviewer_tag": "ltd",
+      "original_comment": "ltd 0",
+      "method": "literal_source_comment_code",
+      "exact_page_when_known": 6,
+      "original_annotation_excerpt": "Stosujemy wszelkie dostępne nam środki w celu wykonywania usług będących przedmiotem niniejszych Warunków Sprzedaży. W sytuacji korzystania ze strony internetowej lub zawierania umowy sprzed",
+      "legal_meaning_verified": false
+    },
+    {
+      "platform": "Apple",
+      "reviewer": "Annotator 1",
+      "reviewer_tag": "ltd",
+      "original_comment": "ltd -1",
+      "method": "literal_source_comment_code",
+      "exact_page_when_known": null,
+      "original_annotation_excerpt": "Limitation of Liability. Except as set out in section (ii) hereunder, in no case shall Licensor, its directors, officers, employees, affiliates, agents, contractors, principals or licensors ",
+      "legal_meaning_verified": false
+    }
+  ]
+}

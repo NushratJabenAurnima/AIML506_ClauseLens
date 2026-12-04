@@ -1,0 +1,8 @@
+node_label,key,properties,why_it_exists
+CLPlatform,id,"platform_id, name, language, sector, historical_date, source",CSV platform ID and metadata
+CLDocument,id,"source_file, platform_id, kind",approved platform→PDF mapping
+CLPage,id,"page, text, platform_id, source_file",original PDF page extraction
+CLAnnotation,id,"platform_id, reviewer, comment_text, anchor_text, source_file, source_comment_id, anchor_complete, legal_interpretation_verified",DOCX comment-range record
+CLAnnotatedSource,id,"source_file, platform_id, reviewer, kind",annotation provenance; links comments to original annotated document
+CLCriterion,id,"code, source",study variable definitions
+CLScoreMeaning,id,"criterion_code, score, meaning, general_category",source codebook row
