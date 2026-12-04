@@ -153,16 +153,6 @@ Five preliminary multi-hop questions were prepared to investigate retrieval feas
 
 ## 6. Task Outputs
 
-The executed notebook contains the complete data exploration, extraction, visualisation, and preparation workflow.
-
-| Resource | Contents |
-| --- | --- |
-| Task 1 notebook | Complete executed analysis |
-| [figures/](figures/) | EDA visualisations and graph schema reference |
-| [results/](results/) | Selected analytical results and evaluation definitions 
-
-### Results
-
 | File | Description |
 | --- | --- |
 | [criterion_coverage.csv](results/criterion_coverage.csv) | Recorded and missing score counts for each criterion |
