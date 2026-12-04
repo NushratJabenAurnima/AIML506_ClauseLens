@@ -161,7 +161,7 @@ The executed notebook contains the complete data exploration, extraction, visual
 | [figures/](figures/) | EDA visualisations and graph schema reference |
 | [results/](results/) | Selected analytical results and evaluation definitions 
 
-### Selected Results
+### Results
 
 | File | Description |
 | --- | --- |
