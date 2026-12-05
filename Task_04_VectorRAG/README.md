@@ -244,10 +244,6 @@ The reference to an unfair term reflects a reviewer annotation, not an independe
 
 Some retrieved records were less relevant to the refund question, demonstrating that semantic similarity does not guarantee precise evidence selection.
 
-The complete development output is available in [task4_development.json](results/task4_development.json).
-
-This is a development smoke test, not a formal benchmark result.
-
 ## 7. Final Baseline & Architectural Differences
 
 The final Vector RAG baseline uses ChromaDB with cosine similarity and platform metadata filtering.
@@ -289,11 +285,8 @@ The common Python modules remain documented in Task 3 and are not duplicated her
 | [vector_build_timings.csv](results/vector_build_timings.csv) | Records measured corpus preparation, embedding, insertion, verification, and total construction times. |
 | [task4_development.json](results/task4_development.json) | Stores the development question, retrieved evidence, generated answer, citations, and execution measurements. |
 | [task4_code_manifest.json](results/task4_code_manifest.json) | Records SHA-256 fingerprints of the exported vector modules and reused Task 3 modules. |
-| `Task4_ChromaDB_Index.zip` | Contains the persistent vector database, complete corpus, and index manifest required for later evaluation. |
 
 The saved index can be reopened using `open_saved_index()`, which verifies dataset identity, corpus fingerprints, embedding configuration, ChromaDB version, and stored evidence consistency.
-
-Subsequent benchmark evaluation reuses this index rather than rebuilding the embeddings.
 
 ---
 
