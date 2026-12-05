@@ -2,217 +2,203 @@
 
 ## 1. Objective
 
-Implement a Graph-based Retrieval-Augmented Generation (GraphRAG) pipeline that retrieves relevant evidence from the Neo4j knowledge graph and generates source-grounded answers about historical Terms of Service (ToS).
+Implement a GraphRAG pipeline that retrieves relevant evidence from the Neo4j knowledge graph and generates source-grounded answers about historical Terms of Service (ToS).
 
-The pipeline combines structured graph traversal, full-text search, semantic ranking, deterministic aggregation, and LLM-based answer generation.
+The system combines graph traversal, full-text search, semantic ranking, structured aggregation, and LLM-based answer generation.
 
 ## 2. Inputs & Graph Readiness
 
 | Input | Purpose |
 | --- | --- |
-| Task 1 canonical evidence | Platform metadata, textual evidence, evaluation scores, criterion definitions, and source identifiers. |
-| Task 2 Neo4j knowledge graph | Structured relationships, evidence provenance, graph traversal, and indexed text search. |
+| Task 1 canonical evidence | Provides platform metadata, evaluation scores, criterion definitions, and evidence identifiers. |
+| Task 2 Neo4j graph | Provides connected entities, structured facts, document provenance, and indexed textual evidence. |
 
-## 3. End-to-End GraphRAG Pipeline
+Before retrieval, the pipeline verifies the existing graph through a read-only Neo4j connection.
+
+- All seven node labels verified.
+- All 2,400 platform–criterion score records matched against canonical source values.
+- Both PDF and annotation full-text indexes confirmed online.
+- Existing graph reused without modification.
+
+## 3. GraphRAG Pipeline
 
 ```mermaid
 flowchart TD
-    A[User Question] --> B[Platform and Criterion Linking]
-    B --> C{Question Routing}
+    A["User Question"] --> B["Entity Linking"]
+    B --> C{"Query Routing"}
 
-    C -->|Aggregation| D[Retrieve Complete Score Records]
-    D --> E[Calculate Counts and Set Operations]
+    C -->|Aggregation| D["Score Census"]
+    C -->|Definition| E["Codebook Lookup"]
+    C -->|General| F["Graph and Text Search"]
 
-    C -->|Definition| F[Retrieve Criterion Definitions]
+    D --> G["Calculate Counts"]
+    F --> H["Semantic Ranking"]
 
-    C -->|General Evidence| G[Graph Traversal and Full-text Search]
-    G --> H[Semantic Evidence Ranking]
-
-    E --> I[Deduplication and Top-5 Evidence Selection]
-    F --> I
+    G --> I["Top-5 Evidence"]
+    E --> I
     H --> I
 
-    I --> J[Context Formatting and Token Budget]
-    J --> K[Qwen3 Answer Generation]
-    K --> L[JSON Parsing and Citation Validation]
-    L --> M[Final Answer or Refusal]
+    I --> J["Context Preparation"]
+    J --> K["Qwen3 LLM"]
+    K --> L["Response Validation"]
+    L --> M["Answer or Refusal"]
 ```
 
-### Stage 1 — Platform and Criterion Linking
+### Stage 1 — Entity Linking
 
-The pipeline identifies which platforms and evaluation criteria are relevant to the question.
+Identify relevant platforms and evaluation criteria from the question.
 
-- Platform names are identified through case-insensitive, longest-name-first matching.
-- Evaluation criteria are identified through exact name and code matching, combined with semantic similarity.
-- Questions containing multiple conditions are also examined at clause level.
+- Platform names are detected using longest-name-first matching.
+- Criteria are identified through exact name and code matching, combined with semantic similarity.
+- Multiple question clauses are examined to identify relevant criteria.
 
 | Configuration | Value |
 | --- | --- |
 | Embedding model | `intfloat/multilingual-e5-small` |
 | Embedding dimensions | 384 |
-| Minimum criterion similarity | 0.76 |
-| Similarity margin from the highest-scoring candidate | 0.035 |
+| Minimum semantic similarity | 0.76 |
+| Similarity margin | 0.035 |
 | Maximum linked criteria | 3 |
 
 **Key functions:** `link_platforms()`, `linked_question()`
 
-**Purpose:** Connect natural-language questions to relevant graph entities and reduce irrelevant retrieval.
+**Purpose:** Connect natural-language questions to relevant graph entities.
 
 ### Stage 2 — Question Routing
 
-The pipeline determines which retrieval strategy is appropriate for the question.
+Select the retrieval strategy based on the question and identified entities.
 
-| Question Type | Retrieval Strategy |
+| Retrieval Route | Operation |
 | --- | --- |
-| Platform-specific questions | Retrieve recorded scores, reviewer annotations, and original PDF evidence. |
-| Criterion definition questions | Retrieve source-defined score meanings directly from the graph. |
-| Aggregation questions | Retrieve complete relevant score records and calculate population-level results. |
-| General textual questions | Retrieve relevant passages through graph-connected full-text search. |
+| Aggregation | Retrieve complete relevant score records and calculate counts. |
+| Definition | Retrieve criterion-specific score meanings. |
+| General evidence | Retrieve structured facts, reviewer annotations, and original PDF passages. |
 
 **Key function:** `graph_adapter()`
 
-**Purpose:** Apply an appropriate retrieval method rather than treating every question as a simple text similarity search.
+**Purpose:** Use an appropriate retrieval strategy instead of treating every question as a text similarity search.
 
-### Stage 3 — Graph-Based Evidence Retrieval
+### Stage 3 — Graph Retrieval
 
-The pipeline executes predefined, parameterised Cypher queries against Neo4j.
+Execute predefined, parameterised Cypher queries to retrieve connected evidence.
 
-| Graph Traversal | Retrieved Information |
+| Graph Path | Retrieved Information |
 | --- | --- |
-| Platform → Criterion → Score Meaning | Recorded evaluation scores and their meanings |
-| Platform → Document → PDF Page | Original contractual text and page-level evidence |
-| Platform → Annotation → Criterion | Reviewer comments associated with evaluation criteria |
-| Annotated Document → Annotation | Original reviewer document provenance |
-| Annotation → Matched PDF Page | Exact PDF page location, when available |
+| Platform → Criterion → Score Meaning | Recorded scores and their meanings |
+| Platform → Document → PDF Page | Original contractual text |
+| Platform → Annotation → Criterion | Criterion-related reviewer comments |
+| Annotated Document → Annotation | Original DOCX source information |
+| Annotation → Matched PDF Page | Exact page reference, when available |
 
-Neo4j full-text indexes are also used to retrieve relevant PDF passages and reviewer annotations.
+#### Core Cypher Templates
 
-#### Important Cypher Templates
-
-| Template | Responsibility |
+| Template | Purpose |
 | --- | --- |
-| `Q_SCORE` | Retrieve recorded scores and corresponding meanings. |
+| `Q_SCORE` | Retrieve recorded scores and meanings. |
 | `Q_CRITERION_ANNOTATIONS` | Retrieve criterion-related reviewer evidence. |
-| `Q_DEFINITIONS` | Retrieve criterion-specific score definitions. |
-| `Q_FULLTEXT_PAGES` | Search indexed original PDF text. |
-| `Q_FULLTEXT_ANNOTATIONS` | Search indexed reviewer annotations. |
-| `AGG_ROWS` | Retrieve complete score records for aggregation. |
+| `Q_DEFINITIONS` | Retrieve criterion definitions. |
+| `Q_FULLTEXT_PAGES` | Search original PDF text. |
+| `Q_FULLTEXT_ANNOTATIONS` | Search reviewer comments and text anchors. |
+| `AGG_ROWS` | Retrieve complete relevant score records. |
 
-Annotations without an established PDF page match retain their original DOCX source information.
+Annotations without an exact PDF page match retain their original DOCX provenance.
 
-**Purpose:** Retrieve evidence with explicit relationships and source provenance instead of relying exclusively on isolated text passages.
+**Purpose:** Retrieve relevant evidence while preserving relationships, source identity, and available provenance.
 
 ### Stage 4 — Deterministic Aggregation
 
-For aggregation questions, the pipeline retrieves the complete relevant population of platform–criterion score records.
+For aggregation questions, Cypher retrieves the complete relevant population of score records. Python then calculates:
 
-Python then calculates:
+- Counts grouped by evaluation score.
+- Counts filtered by platform language or sector.
+- Joint counts involving two evaluation criteria.
+- Counts satisfying both or either condition using set intersection and union.
 
-- Counts grouped by recorded evaluation score.
-- Language-specific and sector-specific counts.
-- Joint conditions involving two evaluation criteria.
-- Platform counts satisfying both conditions using set intersection.
-- Unique platform counts satisfying either condition using set union.
-
-Missing evaluation scores are preserved separately from recorded scores.
-
-The calculated summaries include population sizes, score meanings, counts, and supporting source identifiers.
+Missing scores remain distinguishable from recorded scores.
 
 **Key functions:** `aggregate_scope()`, `aggregate_graph()`
 
-**Purpose:** Calculate population-level results from complete structured records rather than asking the LLM to estimate counts from a limited evidence sample.
+**Purpose:** Calculate population-level results from complete structured records rather than estimating counts from retrieved text samples.
 
-### Stage 5 — Evidence Ranking and Selection
+### Stage 5 — Evidence Ranking & Selection
 
-For ordinary evidence-retrieval questions, candidate graph facts, annotations, and PDF passages are ranked using multilingual E5 semantic similarity.
+Candidate graph facts, reviewer annotations, and PDF passages are ranked using multilingual E5 semantic similarity.
 
-The pipeline then removes duplicate evidence items and retains a maximum of five items.
+Duplicate evidence is removed using source identifiers, and a maximum of five evidence items is selected.
 
-Aggregation summaries and criterion definitions retain their constructed ordering rather than undergoing ordinary semantic ranking.
+Aggregation summaries and criterion definitions retain their constructed ordering instead of undergoing ordinary semantic ranking.
 
-**Key functions:** `embed_passages()`, `embed_query()`, `keyword_window()`, `unique_items()`
+**Key functions:** `embed_passages()`, `embed_query()`, `unique_items()`
 
-**Purpose:** Prioritise relevant evidence while reducing redundant or unrelated information supplied to the LLM.
+**Purpose:** Prioritise relevant evidence and reduce redundant context.
 
 ### Stage 6 — Context Preparation
 
-Selected evidence is formatted into numbered entries such as `[E1]`, `[E2]`, and `[E3]`.
-
-Each evidence item retains its corresponding source identifiers.
+Selected evidence is formatted into numbered entries such as `[E1]` and `[E2]`, while retaining the corresponding source identifiers.
 
 | Configuration | Value |
 | --- | --- |
-| Maximum retrieved evidence items | 5 |
-| Maximum platforms processed per platform-specific retrieval | 3 |
-| Maximum PDF text window | 900 characters |
-| Maximum characters per ordinary evidence item | 1,800 |
+| Maximum evidence items | 5 |
+| Maximum platforms processed | 3 |
+| Maximum PDF excerpt | 900 characters |
+| Ordinary evidence item limit | 1,800 characters |
 | Combined prompt and generation budget | 4,096 tokens |
 | Maximum generated tokens | 384 |
 
 Aggregation summaries are exempt from ordinary character truncation but remain subject to the overall token budget.
 
-Lower-priority evidence items are removed when necessary to satisfy the token limit.
+**Key functions:** `keyword_window()`, `render_common()`, `fit_shared()`
 
-**Key functions:** `render_common()`, `fit_shared()`
+**Purpose:** Provide relevant, traceable evidence within the model's context budget.
 
-**Purpose:** Provide a controlled, traceable context containing relevant evidence within the model's token budget.
-
-### Stage 7 — Grounded Answer Generation
-
-The retrieved evidence and question are passed to the development LLM.
+### Stage 7 — Answer Generation
 
 | Configuration | Value |
 | --- | --- |
-| Model | `Qwen/Qwen3-4B-Instruct-2507` |
+| Development model | `Qwen/Qwen3-4B-Instruct-2507` |
 | Precision | FP16 |
 | Decoding | Greedy |
-| Maximum generated tokens | 384 |
 | Random seed | 506 |
 | Execution device | NVIDIA Tesla T4 |
 
-The generation prompt instructs the model to use only the supplied historical evidence, cite factual claims, distinguish reviewer observations from verified legal conclusions, and refuse unsupported questions.
+The LLM is instructed to answer using only the supplied historical evidence, cite factual claims, distinguish reviewer observations from legal conclusions, and refuse unsupported questions.
 
 **Key functions:** `load_model()`, `user_prompt()`, `generate_from_row()`
 
-**Purpose:** Generate evidence-grounded answers using a consistent generation framework that can also be reused by Vector RAG.
+**Purpose:** Generate source-grounded answers using a reusable generation framework.
 
-### Stage 8 — Response Parsing and Citation Validation
+### Stage 8 — Response Validation
 
-The generated response follows a structured JSON format.
+Generated responses follow a structured JSON format.
 
-| Response Field | Description |
+| Field | Meaning |
 | --- | --- |
-| `answer` | Generated answer with evidence references |
-| `citations` | Evidence identifiers cited in the answer |
+| `answer` | Generated answer |
+| `citations` | Referenced evidence identifiers |
 | `refused` | Whether the model declined to answer |
 
-The pipeline checks whether:
-
-- The response follows the expected JSON structure.
-- Cited evidence identifiers exist in the supplied context.
-- Citations in the answer match the citation list.
-- Refused answers contain no citations.
+The pipeline checks JSON structure, citation-ID availability, citation consistency, and whether refused responses contain citations.
 
 **Key functions:** `parse_generation()`, `citation_validation()`
 
-**Purpose:** Produce structured, traceable responses suitable for subsequent automated evaluation.
+**Purpose:** Produce structured and traceable responses suitable for systematic evaluation.
 
-Citation-ID validity does not independently establish answer correctness or evidence faithfulness.
+Citation-ID validity does not guarantee factual correctness or evidence faithfulness.
 
 ## 4. Development Testing & Outcomes
 
-Three development questions were executed to examine the pipeline's core capabilities.
+Three development questions were executed to examine the core pipeline capabilities.
 
-### Test 1 — Relationship-Based Evidence Retrieval
+### Test 1 — Relationship-Based Retrieval
 
 **Question:** Which reviewer-marked Spotify clauses mention arbitration and what source documents contain them?
 
-**Observed outcome:** The generated answer identified reviewer-marked arbitration clauses and cited evidence associated with both reviewer documents:
+**Outcome:** The generated answer identified arbitration-related clauses and cited evidence from:
 
 - `Annotated ToS/Annotator 2/Spotify.docx`
 - `Annotated ToS/Annotator 1/Spotify.docx`
 
-**Demonstrated capability:** Retrieval of reviewer evidence together with original document provenance.
+This demonstrates retrieval of reviewer evidence with original document provenance.
 
 ### Test 2 — Cross-Platform Aggregation
 
@@ -220,16 +206,16 @@ Three development questions were executed to examine the pipeline's core capabil
 
 | Measure | Result |
 | --- | ---: |
-| Verified structured count from Task 2 | 72 |
+| Verified structured count | 72 |
 | Generated answer | 47 |
 | Citation-ID validation | Passed |
 | Answer correctness | Incorrect |
 
-The generated answer did not reproduce the verified structured count.
+The generated answer failed to reproduce the verified count.
 
-**Key finding:** Structured retrieval and valid citation identifiers do not guarantee correct numerical answer generation. Retrieval quality and answer correctness must therefore be evaluated separately.
+This demonstrates why structured retrieval, citation validity, and answer correctness must be evaluated separately.
 
-### Test 3 — Insufficient Evidence Handling
+### Test 3 — Insufficient Evidence
 
 **Question:** What does Spotify's current 2026 Terms of Service say?
 
@@ -237,40 +223,46 @@ The generated answer did not reproduce the verified structured count.
 
 > I cannot answer this reliably from the historical Terms of Service evidence available in this dataset.
 
-**Demonstrated capability:** Appropriate refusal when the requested information falls outside the historical evidence.
+The model appropriately refused to answer a question outside the historical dataset's scope.
 
 ### Development Summary
 
 | Capability | Outcome |
 | --- | --- |
-| Neo4j connectivity | Verified |
+| Neo4j graph access | Verified |
 | Relationship-based retrieval | Demonstrated |
-| Source-cited answer generation | Demonstrated |
-| Numerical answer generation | Aggregation error observed |
+| Source-cited generation | Demonstrated |
+| Aggregation answer generation | Incorrect count observed |
 | Insufficient-evidence refusal | Demonstrated |
 | Citation-ID validation | Passed for all three questions |
-| Structured response parser tests | Passed |
+| Response parser tests | Passed |
 
-These are development tests, not formal benchmark results.
+These development tests establish functional readiness, not overall GraphRAG accuracy.
 
-The complete retrieved evidence, generated responses, citations, and execution measurements are available in [task3_development.json](results/task3_development.json).
-
-## 5. Reusable Python Implementation
-
-The implementation is organised into a reusable Python package.
+## 5. Reusable Python Package
 
 | Module | Responsibility |
 | --- | --- |
-| [`config.py`](clauselens/config.py) | Shared model, retrieval, and generation settings |
-| [`environment.py`](clauselens/environment.py) | Dependencies, execution environment, and random seeds |
-| [`data.py`](clauselens/data.py) | Canonical data loading, evidence preparation, and platform linking |
-| [`embedding.py`](clauselens/embedding.py) | Multilingual embedding and semantic similarity |
-| [`graph_retriever.py`](clauselens/graph_retriever.py) | Graph connectivity, criterion linking, retrieval routing, Cypher queries, aggregation, and evidence ranking |
-| [`generator.py`](clauselens/generator.py) | Context preparation, answer generation, JSON parsing, and citation validation |
-| [`__init__.py`](clauselens/__init__.py) | Package initialisation and version information |
+| [`config.py`](clauselens/config.py) | Shared configuration |
+| [`environment.py`](clauselens/environment.py) | Dependency and environment setup |
+| [`data.py`](clauselens/data.py) | Data loading and platform linking |
+| [`embedding.py`](clauselens/embedding.py) | Semantic embeddings |
+| [`graph_retriever.py`](clauselens/graph_retriever.py) | Graph retrieval, routing, aggregation, and ranking |
+| [`generator.py`](clauselens/generator.py) | Context preparation, generation, and response validation |
+| [`__init__.py`](clauselens/__init__.py) | Package initialisation and version |
 
-The separation between retrieval and generation allows GraphRAG and Vector RAG to share common generation components during comparative evaluation.
+The modular implementation separates retrieval from generation, allowing common components to be reused by Vector RAG and the comparative evaluation pipeline.
+
+## 6. Exported Results
+
+| Output File | Purpose |
+| --- | --- |
+| [task3_development.json](results/task3_development.json) | Stores the three development questions, retrieved evidence, generated answers, citations, and execution measurements. |
+| [graph_counts.json](results/graph_counts.json) | Records verified graph node counts, supporting graph coverage verification. |
+| [task3_code_manifest.json](results/task3_code_manifest.json) | Records the package version and SHA-256 file fingerprints to verify the exported code version. |
+
+The executed notebook contains the complete implementation. The exported Python package supports reuse, while the JSON files preserve development results and reproducibility records.
 
 ---
 
-**Outcome:** Task 3 establishes a functional, reusable GraphRAG pipeline that combines structured graph retrieval, semantic evidence ranking, deterministic aggregation, and grounded answer generation. Development testing demonstrates its core capabilities and identifies limitations that require systematic evaluation in subsequent tasks.
+**Outcome:** Task 3 establishes a reusable GraphRAG pipeline combining graph-based evidence retrieval, semantic ranking, deterministic aggregation, and grounded generation. Development testing demonstrates its core functionality and identifies answer-generation limitations for subsequent benchmark evaluation.
