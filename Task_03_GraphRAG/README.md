@@ -225,20 +225,6 @@ This demonstrates why structured retrieval, citation validity, and answer correc
 
 The model appropriately refused to answer a question outside the historical dataset's scope.
 
-### Development Summary
-
-| Capability | Outcome |
-| --- | --- |
-| Neo4j graph access | Verified |
-| Relationship-based retrieval | Demonstrated |
-| Source-cited generation | Demonstrated |
-| Aggregation answer generation | Incorrect count observed |
-| Insufficient-evidence refusal | Demonstrated |
-| Citation-ID validation | Passed for all three questions |
-| Response parser tests | Passed |
-
-These development tests establish functional readiness, not overall GraphRAG accuracy.
-
 ## 5. Reusable Python Package
 
 | Module | Responsibility |
