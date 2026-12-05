@@ -1,0 +1,109 @@
+{
+  "question_id": "development",
+  "question": "What do the historical Spotify terms say about refunds?",
+  "evidence": "[E1] Reviewer-annotated historical Terms of Service | Platform: Spotify | Reviewer: Annotator 2 | Original comment: ltd-1 | Highlighted clause: have no liability or responsibility to you, and (except as expressly provided in these Terms) Spotify will not refund any amounts that you have already paid\n[E2] Reviewer-annotated historical Terms of Service | Platform: Spotify | Reviewer: Annotator 1 | Original comment: unfair term according to paragraph 1 ( f ) of the Annex to Directive 93/13 | Highlighted clause: Spotify will not refund any amounts that you have already paid\n[E3] Reviewer-annotated historical Terms of Service | Platform: Spotify | Reviewer: Annotator 2 | Original comment: docu3 | Highlighted clause: Spotify Card Terms\n[E4] Reviewer-annotated historical Terms of Service | Platform: Spotify | Reviewer: Annotator 1 | Original comment: docu 3 | Highlighted clause: Card Terms\n[E5] Reviewer-annotated historical Terms of Service | Platform: Spotify | Reviewer: Annotator 2 | Original comment: disc-1 | Highlighted clause: if we believe",
+  "retrieved_items": 5,
+  "items": [
+    {
+      "kind": "reviewer_annotation",
+      "source_ids": [
+        "ANN:a10eb60601:36"
+      ],
+      "text": "Reviewer-annotated historical Terms of Service | Platform: Spotify | Reviewer: Annotator 2 | Original comment: ltd-1 | Highlighted clause: have no liability or responsibility to you, and (except as expressly provided in these Terms) Spotify will not refund any amounts that you have already paid",
+      "chunk_id": "ANN:a10eb60601:36#c001"
+    },
+    {
+      "kind": "reviewer_annotation",
+      "source_ids": [
+        "ANN:037995e384:23"
+      ],
+      "text": "Reviewer-annotated historical Terms of Service | Platform: Spotify | Reviewer: Annotator 1 | Original comment: unfair term according to paragraph 1 ( f ) of the Annex to Directive 93/13 | Highlighted clause: Spotify will not refund any amounts that you have already paid",
+      "chunk_id": "ANN:037995e384:23#c001"
+    },
+    {
+      "kind": "reviewer_annotation",
+      "source_ids": [
+        "ANN:a10eb60601:16"
+      ],
+      "text": "Reviewer-annotated historical Terms of Service | Platform: Spotify | Reviewer: Annotator 2 | Original comment: docu3 | Highlighted clause: Spotify Card Terms",
+      "chunk_id": "ANN:a10eb60601:16#c001"
+    },
+    {
+      "kind": "reviewer_annotation",
+      "source_ids": [
+        "ANN:037995e384:6"
+      ],
+      "text": "Reviewer-annotated historical Terms of Service | Platform: Spotify | Reviewer: Annotator 1 | Original comment: docu 3 | Highlighted clause: Card Terms",
+      "chunk_id": "ANN:037995e384:6#c001"
+    },
+    {
+      "kind": "reviewer_annotation",
+      "source_ids": [
+        "ANN:a10eb60601:32"
+      ],
+      "text": "Reviewer-annotated historical Terms of Service | Platform: Spotify | Reviewer: Annotator 2 | Original comment: disc-1 | Highlighted clause: if we believe",
+      "chunk_id": "ANN:a10eb60601:32#c001"
+    }
+  ],
+  "platforms": [
+    "44"
+  ],
+  "criteria": [],
+  "retrieval_seconds": 0.28307883100001163,
+  "raw_text": "{\n  \"answer\": \"The historical Spotify Terms of Service state that Spotify will not refund any amounts that you have already paid, except as expressly provided in these Terms [E1]. This is also noted in another annotation that identifies the clause as an 'unfair term' under EU directive regulations [E2].\",\n  \"citations\": [\"E1\", \"E2\"],\n  \"refused\": false\n}",
+  "prompt_tokens": 524,
+  "new_tokens": 86,
+  "generation_seconds": 7.8652,
+  "answer": "The historical Spotify Terms of Service state that Spotify will not refund any amounts that you have already paid, except as expressly provided in these Terms [E1]. This is also noted in another annotation that identifies the clause as an 'unfair term' under EU directive regulations [E2].",
+  "citations": [
+    "E1",
+    "E2"
+  ],
+  "refused": false,
+  "schema_valid": true,
+  "valid_citation_ids": true,
+  "cited_count": 2,
+  "invalid_citation_ids": [],
+  "shown_evidence_items": [
+    {
+      "kind": "reviewer_annotation",
+      "source_ids": [
+        "ANN:a10eb60601:36"
+      ],
+      "text": "Reviewer-annotated historical Terms of Service | Platform: Spotify | Reviewer: Annotator 2 | Original comment: ltd-1 | Highlighted clause: have no liability or responsibility to you, and (except as expressly provided in these Terms) Spotify will not refund any amounts that you have already paid",
+      "chunk_id": "ANN:a10eb60601:36#c001"
+    },
+    {
+      "kind": "reviewer_annotation",
+      "source_ids": [
+        "ANN:037995e384:23"
+      ],
+      "text": "Reviewer-annotated historical Terms of Service | Platform: Spotify | Reviewer: Annotator 1 | Original comment: unfair term according to paragraph 1 ( f ) of the Annex to Directive 93/13 | Highlighted clause: Spotify will not refund any amounts that you have already paid",
+      "chunk_id": "ANN:037995e384:23#c001"
+    },
+    {
+      "kind": "reviewer_annotation",
+      "source_ids": [
+        "ANN:a10eb60601:16"
+      ],
+      "text": "Reviewer-annotated historical Terms of Service | Platform: Spotify | Reviewer: Annotator 2 | Original comment: docu3 | Highlighted clause: Spotify Card Terms",
+      "chunk_id": "ANN:a10eb60601:16#c001"
+    },
+    {
+      "kind": "reviewer_annotation",
+      "source_ids": [
+        "ANN:037995e384:6"
+      ],
+      "text": "Reviewer-annotated historical Terms of Service | Platform: Spotify | Reviewer: Annotator 1 | Original comment: docu 3 | Highlighted clause: Card Terms",
+      "chunk_id": "ANN:037995e384:6#c001"
+    },
+    {
+      "kind": "reviewer_annotation",
+      "source_ids": [
+        "ANN:a10eb60601:32"
+      ],
+      "text": "Reviewer-annotated historical Terms of Service | Platform: Spotify | Reviewer: Annotator 2 | Original comment: disc-1 | Highlighted clause: if we believe",
+      "chunk_id": "ANN:a10eb60601:32#c001"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "3.0",
+  "task3_modules": {
+    "__init__.py": "65854e1586e9ee5b59f2ab65f402399266fce85dcc45e7ae6fcd2194c829fa7d",
+    "config.py": "8416ba20ed0d7837419e2cf877e35e210c556e7a16babef16ab854e8d04eef74",
+    "environment.py": "7267fe73a4b3d012c29498afe575b232267d80dc6b61817b8ea5d85147a6331c",
+    "data.py": "116d94b2bc97171e85c01517aeb94863c061e8c1d651127afcba8139ddd83882",
+    "embedding.py": "0b928facd41f76e28d3147c9b5ef014a7cb2391cba4dfef558d0497717aa3854",
+    "generator.py": "8088f966f783ec00f5e2fa059ee35a66dbee84138f2ef98f8b19aaf1f1ce7595",
+    "graph_retriever.py": "501adb302d3bc1ab2a83144419a580558f0a16c628747c9ca62b49de82d91a1d"
+  },
+  "modules": {
+    "vector_retriever.py": "3892f9ca06b10f0365006eee12d56f34b53e1064303c94f381f35ee9de62abe7",
+    "vector_experiments.py": "1dadc1c9fce1adf48cc395dee8090edbee2a977a26c2d7ee78b14a1b78ca6440"
+  }
+}

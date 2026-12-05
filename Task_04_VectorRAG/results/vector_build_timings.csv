@@ -1,0 +1,12 @@
+metric,value,unit,measurement_scope,run_mode,status
+corpus_preparation_seconds,1.0639656259999697,seconds,Serialize and chunk canonical evidence; includes corpus checks,Fresh population (initially empty collection),Measured
+encoder_setup_seconds,8.209347708999985,seconds,Load encoder or transfer cached encoder to GPU; may include model download,Fresh population (initially empty collection),Measured
+local_vector_preparation_seconds,9.273313334999955,seconds,Subtotal: corpus preparation + encoder setup,Fresh population (initially empty collection),Measured
+collection_setup_seconds,0.17504634700003407,seconds,Open ChromaDB and create or reuse collection; includes initial count,Fresh population (initially empty collection),Measured
+embedding_seconds,68.16089151599982,seconds,Encode missing records only; subset of indexing loop,Fresh population (initially empty collection),Measured
+upsert_seconds,23.33669165400005,seconds,Insert missing records; subset of indexing loop,Fresh population (initially empty collection),Measured
+indexing_loop_seconds,91.66416724100003,seconds,"Batch lookups, embedding, upserts and loop overhead",Fresh population (initially empty collection),Measured
+index_verification_seconds,1.4252780230000326,seconds,"Verify count, IDs, source text and metadata",Fresh population (initially empty collection),Measured
+index_build_seconds,93.08944526400006,seconds,Legacy build_seconds: indexing loop + verification,Fresh population (initially empty collection),Measured
+chroma_build_seconds,93.2644916110001,seconds,Subtotal: collection setup + index build,Fresh population (initially empty collection),Measured
+total_measured_build_seconds,102.53780494600005,seconds,"Local preparation + ChromaDB build; excludes input loading, dependency installation, generation and packaging",Fresh population (initially empty collection),Measured
